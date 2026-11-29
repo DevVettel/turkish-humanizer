@@ -38,6 +38,7 @@ Satır başındaki diyalog çizgisine dokunmayın.
 - **Kurum ve kuruluş adlarına gelen ekler ayrılmaz** (TDK): *Türk Dil Kurumuna, İstanbul Üniversitesinde*. Kısaltması kesme alır: *İÜ'de*.
 - **Yapım ekleri ve çoğul eki ayrılmaz** (TDK): *Türkçe, İstanbullu, Avrupalılar*.
 - Kısaltmaya gelen ek okunuşa uyar (TDK): *TDK'ye* ("te-de-ke"), *NATO'ya*, *ABD'de* ("a-be-de").
+- Rakama gelen ek, sayının okunuşundaki son sözcüğe uyar (TDK): *2023'te* (üç), *1500'den* (yüz), *%40'ı* (kırk), *2000'li* (bin), *10'uncu* (on). Saat için bkz. §7.
 - Yabancı özel adlara ve Türkçeleşmemiş terimlere gelen ek de yazılışa değil okunuşa uyar (yerleşik uygulama): *Slack'te*, *cache'i*, *Chrome'u*. Okunuşu kişiden kişiye değişen sözcüklerde metnin kendi içinde tutarlı olmasına bakın.
 
 ## 6. Büyük harf
@@ -45,6 +46,7 @@ Satır başındaki diyalog çizgisine dokunmayın.
 - Ay ve gün adları **belirli bir tarih** bildiriyorsa büyük, genel zaman bildiriyorsa küçük harfle başlar (TDK): *3 Kasım'da* / *kasımda*.
 - "il, ilçe, şehir" özel adın parçası değilse küçük harfle başlar (TDK): *İzmir ili*.
 - Para birimleri küçük harfle başlar (TDK): *lira, dolar, avro*.
+- Sözcüklerin ilk harfi büyük yazılan başlıklarda "ve, ile, veya, yahut, ya, ki, da/de" bağlaçları ve "mı/mi" soru eki küçük kalır (TDK): *Suç ve Ceza*. Başlığın tamamı büyük yazılmışsa bunlar da büyük yazılır. Blog, belge ve e-posta ara başlığında yalnızca ilk sözcüğü büyük yazmak daha doğal durur.
 - Yön bildiren "doğu/batı" küçük, kavram bildiren "Doğu/Batı" büyük harfle başlar (TDK).
 
 ## 7. Sayılar

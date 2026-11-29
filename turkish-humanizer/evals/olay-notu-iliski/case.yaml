@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: olay-notu-iliski
+expected_outcome: |
+  Bir kesinti bildirimi iş yazışması registerında, "-mıştır" dizisi ve uzun çizgi olmadan yeniden yazılır. Kaynak olayları yalnızca sıralar ve kök nedenin henüz bulunmadığını söyler. Skill disk doluluğu ile ödeme servisinin durması arasında neden-sonuç kurmaz, sayıları ve saatleri korur, saatlere gelen ekleri okunuşa uydurur (02.40'ta, 03.05'te).

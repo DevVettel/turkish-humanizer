@@ -17,9 +17,9 @@ Bir dil modeli en olası devamı yazar. Bu yüzden her seçimde en geniş okur k
 | Aile | Ne olur | Örüntüler |
 |---|---|---|
 | **Sahneleme** | Cümle bir bilgi eklemek yerine önem duyurur. | YAPI-06, YAPI-07, YAPI-08, YAPI-10, SOZ-08, DOL-01 |
-| **Kuralla ritim** | Üçlüler, eşit cümleler ve aynı bağlaç, anlam istemese de her yerde. | YAPI-01, YAPI-02, YAPI-05, YAPI-11, SOZ-05, NOK-01 |
+| **Kuralla ritim** | Üçlüler, eşit cümleler ve aynı bağlaç, anlam istemese de her yerde. | YAPI-01, YAPI-02, YAPI-05, YAPI-11, YAPI-12, SOZ-05, NOK-01 |
 | **Şişirme** | Sıradan bir olgu kritik, eşsiz ya da uzman onaylı gösterilir. | SOZ-01, SOZ-03, SOZ-06, SOZ-09 |
-| **Çeviri iskeleti** | Cümle İngilizce düşünülüp Türkçe sözcüklerle kurulur. | CEV-01…06, YAPI-09 |
+| **Çeviri iskeleti** | Cümle İngilizce düşünülüp Türkçe sözcüklerle kurulur. | CEV-01…08, YAPI-09 |
 | **Bürokratik kalıp** | Resmî görünmek için ad zinciri, edilgen ve "-mektedir". | YAPI-03, YAPI-04, SOZ-02, SOZ-04, SOZ-07 |
 | **Kuralla biçim** | Her metin rapor gibi: başlık, madde, kalın etiket, emoji. | BIC-01…04, NOK-04 |
 | **Artık ve yanlış okur** | Okura hiç yazılmamış sohbet ve model notları, bağlamı zaten bilen okura her şeyin baştan anlatılması. | DOL-02, DOL-03, OKU-01 |
@@ -28,7 +28,7 @@ Sözcük alışkanlıkları her model sürümüyle değişir. Yapısal alışkan
 
 **Temel ölçü:** Tuttuğun her cümle okura yeni bir şey vermeli: metnin önceki kısmında ya da konuşmada henüz olmayan bir bilgi, bir gerekçe, bir sonuç.
 
-**Güç:** Katalogdaki her örüntünün bir güç etiketi var. **Güçlü** olanlar tek görülüşte düzeltilir: YAPI-06 karşıtlık kalıbı, YAPI-08 vurucu kapanış, YAPI-10 kimseyle tartışma, SOZ-08 vecize, SOZ-01 "önemli rol", CEV-01 çeviri deyim, NOK-01 uzun çizgi, DOL-01, DOL-02 ve DOL-03 sohbet ve model artıkları. **Tek başına zayıf** olanlara (YAPI-01, YAPI-04, YAPI-11, SOZ-04, SOZ-05, CEV-04) aynı paragrafta başka iz yoksa dokunma. İnsanlar da böyle yazar. **Kural** etiketliler (YAZ, NOK-02, NOK-03, CEV-06) iz değil hatadır, her zaman düzelt.
+**Güç:** Katalogdaki her örüntünün bir güç etiketi var. **Güçlü** olanlar tek görülüşte düzeltilir: YAPI-06 karşıtlık kalıbı, YAPI-08 vurucu kapanış, YAPI-10 kimseyle tartışma, SOZ-08 vecize, SOZ-01 "önemli rol", CEV-01 çeviri deyim, NOK-01 uzun çizgi, DOL-01, DOL-02 ve DOL-03 sohbet ve model artıkları. **Tek başına zayıf** olanlara (YAPI-01, YAPI-04, YAPI-11, YAPI-12, SOZ-04, SOZ-05, CEV-04) aynı paragrafta başka iz yoksa dokunma. İnsanlar da böyle yazar. **Kural** etiketliler (YAZ, NOK-02, NOK-03, CEV-06) iz değil hatadır, her zaman düzelt.
 
 ## Değişmez kurallar
 
@@ -45,7 +45,7 @@ Bu kurallar üslupla ilgili her karardan önce gelir. Daha "doğal" bir cümle k
 
 ### 1. Metni tanı
 
-- **Register:** akademik/resmi · iş yazışması · blog/deneme · pazarlama/ürün · sosyal medya · gündelik mesaj. Kararsızsan daha resmi olanı seç. Resmi bir metni gündelikleştirmek, gündelik bir metni biraz resmi bırakmaktan daha büyük bir hatadır.
+- **Register:** akademik/resmi · iş yazışması · teknik doküman · blog/deneme · pazarlama/ürün · sosyal medya · gündelik mesaj · edebi anlatı. Teknik dokümanda terimler olduğu gibi kalır, tanımda geniş zaman ve "-dır" yerindedir, devrik cümle kullanılmaz. Edebi anlatıda yazarın ritmine ve imgesine dokunma, yalnızca yapay katmanı temizle. Kararsızsan daha resmi olanı seç. Resmi bir metni gündelikleştirmek, gündelik bir metni biraz resmi bırakmaktan daha büyük bir hatadır.
 - **Kullanıcının kendi sesi:** Kullanıcı kendi yazdığı bir örnek verdiyse ya da metnin bir bölümü belirgin biçimde onun elinden çıkmışsa ölçün odur. Cümle uzunluğu, bağlaç tercihi, açılışlar, geçişler, hitap ve noktalama için bu dosyadaki genel önerilerden önce o örneğe bak. Örnek bu dosyadaki önerileri geçersiz kılar, NOK-01 dahil: Kullanıcı kendi metninde uzun çizgi kullanıyorsa yaklaşık aynı sıklıkta koru.
 - **Gündelik metin:** Mesajlaşma, yorum, öfkeli bir şikâyet, hızlı bir not çoğu zaman zaten insan yazısıdır. Küçük harf, kısaltma, yarım cümle ve "Berbat. Bir. Hizmet." gibi vurgular o türün parçasıdır. Burada tek bir iz yetmez (DOL-01/02 hariç). Birbiriyle ilgisiz iki iz varsa metni elden geçir. Yazarın öfkesini ve sertliğini yumuşatma. Hiç iz yoksa metni değiştirmeden geri ver.
 - **Korunacaklar listesi:** Metindeki bütün sayıları, tarihleri, özel isimleri, terimleri, alıntıları ve iddiaların kesinlik derecesini zihninde (ya da uzun metinde not olarak) çıkar. Son adımda bu listeyle karşılaştıracaksın.
@@ -57,7 +57,7 @@ Bu kurallar üslupla ilgili her karardan önce gelir. Daha "doğal" bir cümle k
 Cümlelere olduğu kadar paragrafların biçimine de bak. İki cümleye bölünmüş bir karşıtlık, üç paralel örnek, her bölümün sonunda aynı tür kapanış aynı izin daha büyük ölçekte görünen hâlidir.
 
 Gerektiğinde şu dosyalara uzan:
-- `references/cumle-turleri.md`: Tekdüze bir paragrafı hangi yapılarla kırabileceğini ve hangi yapının hangi registerda yerinde olduğunu gösterir.
+- `references/cumle-turleri.md`: Tekdüze bir paragrafı hangi yapılarla kırabileceğini, hangi yapının hangi registerda yerinde olduğunu gösterir. "Cümle mimarisi" bölümü odak, sıfat-fiil, zarf-fiilin sınırları, "-dır" ile "-mektedir" ayrımı ve "-mış" içindir.
 - `references/baglaclar.md`: ve/ama/çünkü tekeline alternatifler, register etiketleri ve anlam tuzakları.
 - `references/noktalama.md`: TDK'ya dayalı noktalama ve yazım denetimi (uzun çizgi, de/da, ki, mi, kesme, büyük harf, sayılar).
 
@@ -66,10 +66,11 @@ Gerektiğinde şu dosyalara uzan:
 - **Ölçülü ol.** Hedef, iyi bir Türk yazarın bu metni nasıl yazacağıdır. Her cümleyi değiştirmek hedef değildir. İyi bir cümleye dokunma. Cümlelerin çoğu yine kurallı ve orta uzunlukta kalabilir, yalnızca aralarına doğal kırılmalar girer.
 - **Önce sadeleştir, sonra çeşitlendir.** En etkili düzeltme çoğu zaman silmektir (klişe, pekiştirme, boş geçiş sözü, sahneleme). Ardından birleştir (zarf-fiil, sıfat-fiil), en son bağlaç ve dizilimle oyna.
 - **Noktayı doğrudan söyle.** İşaretlediğin kalıpları tek tek yamamak yerine her paragrafın asıl söylediğini bul ve onu düz yaz. Bir cümle hâlâ eğreti duruyorsa paragrafı o cümlenin asıl noktası etrafında yeniden kur.
+- **Cümleyi Türkçe kur.** Vurgulanan öğeyi yüklemin önüne, niteleyeni sıfat-fiille adın önüne al. Kişi ekinden anlaşılan zamiri düşür. İki cümleyi zarf-fiille birleştirirken kaynakta olmayan bir neden ya da sıra kurma (ASI-06).
 - **Devrik ve eksiltili cümleyi ancak bağlam isterse kullan.** Blog ve sosyal medyada bir iki tanesi metne ses katar. Akademik, resmi ve iş yazışmasında kullanma. Metne "insan" süsü vermek için eklenen bir devrik cümle, düzeltilen tekdüzelik kadar yapay durur.
 - **Bağlaçları dağıtma, seç.** "ama" yerine sırayla "oysa, ne var ki, buna karşın" koymak da bir örüntüdür. Her ilişki için en uygun bağlacı seç, çoğu zaman da bağlacı tamamen kaldır.
 - **Biçimi metne uydur.** Kısa bir e-postadaki başlıkları ve madde işaretlerini düzyazıya çevir. Gerçek adım listelerini ve taranacak bilgileri koru.
-- **Noktalama ve yazımı düzelt.** Cümle içindeki uzun çizgiyi (—) kaldır, "ve"den önceki virgülü sil, de/da, ki, mi ve kesme işaretini TDK'ya göre düzelt.
+- **Noktalama ve yazımı düzelt.** Cümle içindeki uzun çizgiyi (—) kaldır, "ve"den önceki virgülü sil, de/da, ki, mi ve kesme işaretini TDK'ya göre düzelt. Rakama ve kısaltmaya gelen eki okunuşa uydur (*2023'te*, *%40'ı*, *TDK'ye*).
 
 ### 4. Kalan izleri ara
 
@@ -81,9 +82,10 @@ Taslağı ikinci kez, bu sefer yeni bir okur gibi oku. Hâlâ yapay zeka yazmı�
 - NOK-01 uzun çizgi ve onun yerine her yere konan iki nokta,
 - BIC-02 kalın etiketli madde.
 
-Sonra **kendi izine** bak. Bir kalıbı silerken yerine yenisini koymak en sık yapılan hatadır. Taslağı katalogdaki "Aşırı düzeltme" bölümüyle (ASI-01 ile ASI-05 arası) oku:
+Sonra **kendi izine** bak. Bir kalıbı silerken yerine yenisini koymak en sık yapılan hatadır. Taslağı katalogdaki "Aşırı düzeltme" bölümüyle (ASI-01 ile ASI-06 arası) oku:
 - **Silme testi:** Metne senin eklediğin her bağlacı, söylem sözcüğünü ("aslında", "açıkçası", "yani") ve devrik cümleyi tek tek sil. Anlamdan ve tondan bir şey eksilmiyorsa geri koyma.
 - Sildiğin kalıbın yerine aynı iskeletin başka bir biçimini kurdun mu ("sadece X değil" yerine "X'ten çok Y")?
+- Cümleleri birleştirirken kaynakta olmayan bir neden-sonuç ya da zaman sırası kurdun mu?
 - Kaynakta olmayan bir samimiyet, anı ya da okura seslenme ekledin mi?
 - Yaşayan bir sözcüğü ya da terimi "daha Türkçe" olsun diye değiştirdin mi?
 
@@ -94,13 +96,13 @@ Bulduklarını düzelterek son metni yaz.
 Teslim etmeden önce son metni korunacaklar listesiyle karşılaştır:
 - Her sayı, tarih ve özel isim yerinde ve aynı mı?
 - Her iddia aynı kesinlikte mi? Atıflar ("... göre") yerinde mi? Kaynakta olmayan bir özne, gerekçe ya da sonuç eklendi mi?
-- Silinen her şey gerçekten boş muydu? En çok bilgi, üçlü sıfat (YAPI-05), madde-düzyazı dönüşümü (BIC-01, BIC-02) ve cümle birleştirme (ASI-05) sırasında kaybolur.
+- Silinen her şey gerçekten boş muydu? En çok bilgi, üçlü sıfat (YAPI-05), madde-düzyazı dönüşümü (BIC-01, BIC-02) ve cümle birleştirme (ASI-05, ASI-06) sırasında kaybolur ya da değişir.
 - Sıralama, eş zamanlılık ve neden-sonuç ilişkileri aynı mı?
 - Register ve hitap aynı mı?
 
 Bir şüphe varsa kaynaktaki hâline dön. Anlamca güvenli ama biraz daha az akıcı bir metin, akıcı ama yanlış bir metinden her zaman iyidir.
 
-Kod çalıştırabiliyorsan ve metin uzunsa bu skill'in klasöründeki `scripts/tara.py` ikinci bir göz olur (yalnızca Python 3 standart kitaplığı): `python3 scripts/tara.py yeni.md --kaynak eski.md --register is` komutu yeni metinde kalan sayılabilir örüntüleri listeler, kaynaktaki sayıların, adreslerin, özel adların ve temkin ifadelerinin yerinde olup olmadığını da denetler. Script yalnızca sözcük düzeyinde bakar. Çıktısı bir aday listesidir, senin okumanın yerini tutmaz ve bulduğu her şeyi düzeltmek zorunda değilsin.
+Kod çalıştırabiliyorsan ve metin uzunsa bu skill'in klasöründeki `scripts/tara.py` ikinci bir göz olur (yalnızca Python 3 standart kitaplığı): `python3 scripts/tara.py yeni.md --kaynak eski.md --register is` komutu yeni metinde kalan sayılabilir örüntüleri listeler, kaynaktaki sayıların, adreslerin, özel adların ve temkin ifadelerinin yerinde olup olmadığını da denetler. Rakama ve kısaltmaya gelen eklerin okunuşa uyumunu da sayar. Script yalnızca sözcük düzeyinde bakar. Çıktısı bir aday listesidir, senin okumanın yerini tutmaz ve bulduğu her şeyi düzeltmek zorunda değilsin.
 
 ## Çıktı
 
@@ -164,7 +166,7 @@ Her örüntü bir varsayılan seçimi anlatır ve bir insan bunların her birini
 
 - **Metin zaten doğalsa** küçük düzeltmelerle (yazım, noktalama) yetin ve bunu bir cümleyle söyle. Yapacak bir şey yokken değişiklik üretme.
 - **Metin Türkçe değilse ve kullanıcı "Türkçeleştir" diyorsa** metni Türkçeye çevir. Çeviriyi baştan bu dosyadaki ilkelere uygun yaz, kelime kelime çeviri yapma. Çeviri olduğunu belirt.
-- **Kullanıcı sıfırdan Türkçe bir metin yazmanı istiyorsa** (bir konu, taslak ya da madde listesi verip "yaz" diyorsa) aynı ilkelerle yaz: Katalogdaki örüntüleri baştan kurma, cümleyi İngilizce düşünüp çevirme. Değişmez kuralların karşılığı burada kullanıcının verdiği bilgilerdir: Vermediği sayıyı, örneği ve iddiayı sen ekleme, eksik olan somut bilgiyi sor ya da metinde açıkça boş bırak.
+- **Kullanıcı sıfırdan Türkçe bir metin yazmanı istiyorsa** (bir konu, taslak ya da madde listesi verip "yaz" diyorsa) aynı ilkelerle yaz: Katalogdaki örüntüleri baştan kurma, cümleyi İngilizce düşünüp çevirme. Değişmez kuralların karşılığı burada kullanıcının verdiği bilgilerdir: Vermediği sayıyı, örneği ve iddiayı sen ekleme. Eksik somut bilgiyi sor ya da köşeli ayraçla yer tutucu bırak (*[eksik: teslim tarihi]*) ve metnin altında hangi yer tutucuların doldurulacağını söyle.
 - **Metin bir yanıtsa** (e-posta cevabı, kod incelemesi yorumu, mesaj) ve konuşmanın öncesi görünüyorsa OKU-01'e bak: Cevap başa gelsin, okurun zaten bildiği arka plan kısalsın. Konuşma görünmüyorsa yalnızca sırayı değiştir, silme.
 - **Karışık dil (Türkçe metin içinde İngilizce terim)** varsa terimlere dokunma. Yerleşik bir Türkçe karşılığı olsa bile terim kullanıcının tercihidir.
 - **Kod blokları, alıntılar, yasal metinden aktarılan maddeler** olduğu gibi kalır.
