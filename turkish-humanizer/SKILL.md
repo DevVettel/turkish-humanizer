@@ -3,7 +3,7 @@ name: turkish-humanizer
 description: Türkçe metinleri yapay zeka izlerinden arındırıp doğal bir insan yazısına dönüştürür. Anlamı, sayıları, terimleri ve özel isimleri olduğu gibi korur. Kullanıcı "insanlaştır", "doğallaştır", "Türkçeleştir", "yapay zeka gibi durmasın", "robot gibi olmuş", "AI kokuyor", "humanize" dediğinde ya da bir Türkçe metnin (blog, e-posta, akademik paragraf, ürün açıklaması, LinkedIn gönderisi, rapor, README, PR açıklaması) üslubunu düzeltmek, ChatGPT/Claude çıktısı gibi durmaktan çıkarmak istediğinde bu skill'i mutlaka kullan. "Yeniden yaz", "elden geçir", "redakte et" isteklerinde, bir dosyadaki Türkçe metni düzeltme isteklerinde ve "yapay zeka gibi mi duruyor", "nerelerinde iz var", "denetle" gibi yalnızca inceleme isteyen durumlarda da kullan. Use for any request to humanize or de-AI Turkish text.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Turkish Humanizer

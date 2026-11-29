@@ -2,6 +2,39 @@
 
 En yeni sürüm en üstte. Eski notlar, o sürümde geçerli olan örüntü kimliklerini kullanır.
 
+## 1.2.0 (2026-11-29)
+
+**Skill (`SKILL.md`)**
+
+- Yeni taslak kuralı: "Cümleyi Türkçe kur." Vurgulanan öğe yüklemin önüne, niteleyen adın önüne gelir, kişi ekinden anlaşılan zamir düşer.
+- Cümleleri birleştirirken kaynakta olmayan neden-sonuç ya da zaman sırası kurmak bir bilgi ekleme hatası olarak adlandırıldı. "Kalan izleri ara" ve "Anlamı denetle" adımları bunu soruyor.
+- Register listesine teknik doküman ve edebi anlatı eklendi, ikisinin de neyi koruduğu yazıldı.
+- Sıfırdan yazarken eksik bilgi için yer tutucu biçimi: `[eksik: teslim tarihi]`. Doldurulacak yer tutucular metnin altında bildirilir.
+- Rakama ve kısaltmaya gelen ekin okunuşa uyması taslak adımına girdi.
+
+**Katalog (`references/ai-oruntuleri.md`)**
+
+- Yeni örüntüler: YAPI-12 aynı ekle biten yüklemler (art arda "-dır", "-mıştır", "-acaktır" ve "hızlıdır ve güvenilirdir"), CEV-07 arayüz ve pazarlama çevirisi ("X ile tanışın", "Başlamaya hazır mısınız?", "Sürüm 3.2 ile"), CEV-08 ad tamlaması yığını.
+- Yeni aşırı düzeltme örüntüsü: ASI-06 birleştirirken ilişki uydurma. Olumsuz cümlede "-ıp" ile değişen kapsamı da içeriyor.
+- CEV-06 rakamları da kapsıyor ("2023'de", "%40'ü", "03.05'de") ve ikinci bir önce/sonra çifti var.
+- YAZ-05 başlıkta büyük yazılan bağlacı kapsıyor ("Yapay Zekâ Ve Gelecek").
+
+**Referanslar**
+
+- `cumle-turleri.md`: Yeni "Cümle mimarisi" bölümü. Konu ve odak, belirtisiz nesne, sıfat-fiil seçimi, "ki"li tümleç, zarf-fiilin üç sınırı (gizli özne, olumsuzluk kapsamı, ilişki uydurma), "-mektedir" ile "-dır" ayrımı, görülen ve öğrenilen geçmiş ("-dı" ve "-mış"), zamir düşürme ve "kendi", zamanda tutarlılık.
+- `noktalama.md`: Rakama gelen ekin okunuşa uyumu ve başlıkta bağlaç yazımı.
+
+**Tarayıcı (`scripts/tara.py`)**
+
+- CEV-06: Rakama, saate, tarihe, harf harf okunan kısaltmaya ve okunuşu yerleşik yabancı sözcüklere gelen eki okunuşa göre denetler ve doğrusunu önerir ("02.40'da → 02.40'ta").
+- YAPI-12: Bir paragrafta art arda en az üç cümlenin aynı ekle bitmesini ve grup çekimi yapılmamış sıralı yüklemleri bulur. Akademik registerda üç cümlelik dizi olağan sayılır.
+- CEV-07: Arayüz ve pazarlama çevirisi kalıpları, düzyazıda "Sürüm 3.2" sırası.
+- YAZ-05: Başlıkta büyük yazılan bağlaç ve soru eki. Tamamı büyük harfli başlıklar hariç.
+
+**Eval**
+
+- Yeni vaka: olay-notu-iliski. Kesinti bildiriminde olaylar arasına neden-sonuç eklenmemesini, saatlere gelen eklerin düzeltilmesini ve "-mıştır" dizisinin kırılmasını sınar.
+
 ## 1.1.0 (2026-11-21)
 
 **Skill (`SKILL.md`)**

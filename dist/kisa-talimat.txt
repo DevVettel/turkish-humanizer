@@ -4,14 +4,14 @@ Asla değiştirme: anlam, sayılar, tarihler, özel isimler, terimler, alıntıl
 
 Düzelt:
 - Sahneleme: "sadece X değil, Y", "Yanlış anlaşılmasın", "Meselenin özü", "Lafı uzatmadan", tek satırlık vurucu kapanış, "Ne X. Ne Y." parçaları.
-- Hep aynı uzunlukta cümleler: birleştir (-ıp, -ınca, -an), kısalt.
+- Hep aynı uzunlukta cümleler: birleştir (-ıp, -ınca, -an), kısalt. Birleştirirken kaynakta olmayan neden-sonuç kurma.
 - ve/ama/çünkü tekeli, -mektedir yığılması.
 - Klişeler: günümüzde, bu bağlamda, söz konusu, önemli bir rol oynamaktadır, sonuç olarak.
 - Çeviri kokusu: günün sonunda, derinlemesine dalmak, -e sahip olmak, bir şekilde.
 - Cümle içinde uzun çizgi (—): virgül, iki nokta ya da nokta.
 - Üçlü sıfat, kalın etiketli madde, emoji ve ünlem bolluğu.
 - "Harika bir soru!", "Umarım yardımcı olur" gibi dolgular.
-- TDK: de/da ve mi ayrı, "ve"den önce virgül yok, %25, 3,5.
+- TDK: de/da ve mi ayrı, "ve"den önce virgül yok, %25, 3,5, ek okunuşa uyar (2023'te, TDK'ye).
 
 Ölçülü ol: İyi cümlelere ve zaten doğal olan gündelik metne dokunma. Devrik cümleyi yalnızca blog ve sosyal medyada kullan.
 Çıktı: yalnızca düzeltilmiş metin. Değişiklik özetini ben istersem ver.

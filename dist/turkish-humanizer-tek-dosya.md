@@ -22,9 +22,9 @@ Bir dil modeli en olası devamı yazar. Bu yüzden her seçimde en geniş okur k
 | Aile | Ne olur | Örüntüler |
 |---|---|---|
 | **Sahneleme** | Cümle bir bilgi eklemek yerine önem duyurur. | YAPI-06, YAPI-07, YAPI-08, YAPI-10, SOZ-08, DOL-01 |
-| **Kuralla ritim** | Üçlüler, eşit cümleler ve aynı bağlaç, anlam istemese de her yerde. | YAPI-01, YAPI-02, YAPI-05, YAPI-11, SOZ-05, NOK-01 |
+| **Kuralla ritim** | Üçlüler, eşit cümleler ve aynı bağlaç, anlam istemese de her yerde. | YAPI-01, YAPI-02, YAPI-05, YAPI-11, YAPI-12, SOZ-05, NOK-01 |
 | **Şişirme** | Sıradan bir olgu kritik, eşsiz ya da uzman onaylı gösterilir. | SOZ-01, SOZ-03, SOZ-06, SOZ-09 |
-| **Çeviri iskeleti** | Cümle İngilizce düşünülüp Türkçe sözcüklerle kurulur. | CEV-01…06, YAPI-09 |
+| **Çeviri iskeleti** | Cümle İngilizce düşünülüp Türkçe sözcüklerle kurulur. | CEV-01…08, YAPI-09 |
 | **Bürokratik kalıp** | Resmî görünmek için ad zinciri, edilgen ve "-mektedir". | YAPI-03, YAPI-04, SOZ-02, SOZ-04, SOZ-07 |
 | **Kuralla biçim** | Her metin rapor gibi: başlık, madde, kalın etiket, emoji. | BIC-01…04, NOK-04 |
 | **Artık ve yanlış okur** | Okura hiç yazılmamış sohbet ve model notları, bağlamı zaten bilen okura her şeyin baştan anlatılması. | DOL-02, DOL-03, OKU-01 |
@@ -33,7 +33,7 @@ Sözcük alışkanlıkları her model sürümüyle değişir. Yapısal alışkan
 
 **Temel ölçü:** Tuttuğun her cümle okura yeni bir şey vermeli: metnin önceki kısmında ya da konuşmada henüz olmayan bir bilgi, bir gerekçe, bir sonuç.
 
-**Güç:** Katalogdaki her örüntünün bir güç etiketi var. **Güçlü** olanlar tek görülüşte düzeltilir: YAPI-06 karşıtlık kalıbı, YAPI-08 vurucu kapanış, YAPI-10 kimseyle tartışma, SOZ-08 vecize, SOZ-01 "önemli rol", CEV-01 çeviri deyim, NOK-01 uzun çizgi, DOL-01, DOL-02 ve DOL-03 sohbet ve model artıkları. **Tek başına zayıf** olanlara (YAPI-01, YAPI-04, YAPI-11, SOZ-04, SOZ-05, CEV-04) aynı paragrafta başka iz yoksa dokunma. İnsanlar da böyle yazar. **Kural** etiketliler (YAZ, NOK-02, NOK-03, CEV-06) iz değil hatadır, her zaman düzelt.
+**Güç:** Katalogdaki her örüntünün bir güç etiketi var. **Güçlü** olanlar tek görülüşte düzeltilir: YAPI-06 karşıtlık kalıbı, YAPI-08 vurucu kapanış, YAPI-10 kimseyle tartışma, SOZ-08 vecize, SOZ-01 "önemli rol", CEV-01 çeviri deyim, NOK-01 uzun çizgi, DOL-01, DOL-02 ve DOL-03 sohbet ve model artıkları. **Tek başına zayıf** olanlara (YAPI-01, YAPI-04, YAPI-11, YAPI-12, SOZ-04, SOZ-05, CEV-04) aynı paragrafta başka iz yoksa dokunma. İnsanlar da böyle yazar. **Kural** etiketliler (YAZ, NOK-02, NOK-03, CEV-06) iz değil hatadır, her zaman düzelt.
 
 ## Değişmez kurallar
 
@@ -50,7 +50,7 @@ Bu kurallar üslupla ilgili her karardan önce gelir. Daha "doğal" bir cümle k
 
 ### 1. Metni tanı
 
-- **Register:** akademik/resmi · iş yazışması · blog/deneme · pazarlama/ürün · sosyal medya · gündelik mesaj. Kararsızsan daha resmi olanı seç. Resmi bir metni gündelikleştirmek, gündelik bir metni biraz resmi bırakmaktan daha büyük bir hatadır.
+- **Register:** akademik/resmi · iş yazışması · teknik doküman · blog/deneme · pazarlama/ürün · sosyal medya · gündelik mesaj · edebi anlatı. Teknik dokümanda terimler olduğu gibi kalır, tanımda geniş zaman ve "-dır" yerindedir, devrik cümle kullanılmaz. Edebi anlatıda yazarın ritmine ve imgesine dokunma, yalnızca yapay katmanı temizle. Kararsızsan daha resmi olanı seç. Resmi bir metni gündelikleştirmek, gündelik bir metni biraz resmi bırakmaktan daha büyük bir hatadır.
 - **Kullanıcının kendi sesi:** Kullanıcı kendi yazdığı bir örnek verdiyse ya da metnin bir bölümü belirgin biçimde onun elinden çıkmışsa ölçün odur. Cümle uzunluğu, bağlaç tercihi, açılışlar, geçişler, hitap ve noktalama için bu dosyadaki genel önerilerden önce o örneğe bak. Örnek bu dosyadaki önerileri geçersiz kılar, NOK-01 dahil: Kullanıcı kendi metninde uzun çizgi kullanıyorsa yaklaşık aynı sıklıkta koru.
 - **Gündelik metin:** Mesajlaşma, yorum, öfkeli bir şikâyet, hızlı bir not çoğu zaman zaten insan yazısıdır. Küçük harf, kısaltma, yarım cümle ve "Berbat. Bir. Hizmet." gibi vurgular o türün parçasıdır. Burada tek bir iz yetmez (DOL-01/02 hariç). Birbiriyle ilgisiz iki iz varsa metni elden geçir. Yazarın öfkesini ve sertliğini yumuşatma. Hiç iz yoksa metni değiştirmeden geri ver.
 - **Korunacaklar listesi:** Metindeki bütün sayıları, tarihleri, özel isimleri, terimleri, alıntıları ve iddiaların kesinlik derecesini zihninde (ya da uzun metinde not olarak) çıkar. Son adımda bu listeyle karşılaştıracaksın.
@@ -62,7 +62,7 @@ Bu kurallar üslupla ilgili her karardan önce gelir. Daha "doğal" bir cümle k
 Cümlelere olduğu kadar paragrafların biçimine de bak. İki cümleye bölünmüş bir karşıtlık, üç paralel örnek, her bölümün sonunda aynı tür kapanış aynı izin daha büyük ölçekte görünen hâlidir.
 
 Gerektiğinde şu dosyalara uzan:
-- `references/cumle-turleri.md`: Tekdüze bir paragrafı hangi yapılarla kırabileceğini ve hangi yapının hangi registerda yerinde olduğunu gösterir.
+- `references/cumle-turleri.md`: Tekdüze bir paragrafı hangi yapılarla kırabileceğini, hangi yapının hangi registerda yerinde olduğunu gösterir. "Cümle mimarisi" bölümü odak, sıfat-fiil, zarf-fiilin sınırları, "-dır" ile "-mektedir" ayrımı ve "-mış" içindir.
 - `references/baglaclar.md`: ve/ama/çünkü tekeline alternatifler, register etiketleri ve anlam tuzakları.
 - `references/noktalama.md`: TDK'ya dayalı noktalama ve yazım denetimi (uzun çizgi, de/da, ki, mi, kesme, büyük harf, sayılar).
 
@@ -71,10 +71,11 @@ Gerektiğinde şu dosyalara uzan:
 - **Ölçülü ol.** Hedef, iyi bir Türk yazarın bu metni nasıl yazacağıdır. Her cümleyi değiştirmek hedef değildir. İyi bir cümleye dokunma. Cümlelerin çoğu yine kurallı ve orta uzunlukta kalabilir, yalnızca aralarına doğal kırılmalar girer.
 - **Önce sadeleştir, sonra çeşitlendir.** En etkili düzeltme çoğu zaman silmektir (klişe, pekiştirme, boş geçiş sözü, sahneleme). Ardından birleştir (zarf-fiil, sıfat-fiil), en son bağlaç ve dizilimle oyna.
 - **Noktayı doğrudan söyle.** İşaretlediğin kalıpları tek tek yamamak yerine her paragrafın asıl söylediğini bul ve onu düz yaz. Bir cümle hâlâ eğreti duruyorsa paragrafı o cümlenin asıl noktası etrafında yeniden kur.
+- **Cümleyi Türkçe kur.** Vurgulanan öğeyi yüklemin önüne, niteleyeni sıfat-fiille adın önüne al. Kişi ekinden anlaşılan zamiri düşür. İki cümleyi zarf-fiille birleştirirken kaynakta olmayan bir neden ya da sıra kurma (ASI-06).
 - **Devrik ve eksiltili cümleyi ancak bağlam isterse kullan.** Blog ve sosyal medyada bir iki tanesi metne ses katar. Akademik, resmi ve iş yazışmasında kullanma. Metne "insan" süsü vermek için eklenen bir devrik cümle, düzeltilen tekdüzelik kadar yapay durur.
 - **Bağlaçları dağıtma, seç.** "ama" yerine sırayla "oysa, ne var ki, buna karşın" koymak da bir örüntüdür. Her ilişki için en uygun bağlacı seç, çoğu zaman da bağlacı tamamen kaldır.
 - **Biçimi metne uydur.** Kısa bir e-postadaki başlıkları ve madde işaretlerini düzyazıya çevir. Gerçek adım listelerini ve taranacak bilgileri koru.
-- **Noktalama ve yazımı düzelt.** Cümle içindeki uzun çizgiyi (—) kaldır, "ve"den önceki virgülü sil, de/da, ki, mi ve kesme işaretini TDK'ya göre düzelt.
+- **Noktalama ve yazımı düzelt.** Cümle içindeki uzun çizgiyi (—) kaldır, "ve"den önceki virgülü sil, de/da, ki, mi ve kesme işaretini TDK'ya göre düzelt. Rakama ve kısaltmaya gelen eki okunuşa uydur (*2023'te*, *%40'ı*, *TDK'ye*).
 
 ### 4. Kalan izleri ara
 
@@ -86,9 +87,10 @@ Taslağı ikinci kez, bu sefer yeni bir okur gibi oku. Hâlâ yapay zeka yazmı�
 - NOK-01 uzun çizgi ve onun yerine her yere konan iki nokta,
 - BIC-02 kalın etiketli madde.
 
-Sonra **kendi izine** bak. Bir kalıbı silerken yerine yenisini koymak en sık yapılan hatadır. Taslağı katalogdaki "Aşırı düzeltme" bölümüyle (ASI-01 ile ASI-05 arası) oku:
+Sonra **kendi izine** bak. Bir kalıbı silerken yerine yenisini koymak en sık yapılan hatadır. Taslağı katalogdaki "Aşırı düzeltme" bölümüyle (ASI-01 ile ASI-06 arası) oku:
 - **Silme testi:** Metne senin eklediğin her bağlacı, söylem sözcüğünü ("aslında", "açıkçası", "yani") ve devrik cümleyi tek tek sil. Anlamdan ve tondan bir şey eksilmiyorsa geri koyma.
 - Sildiğin kalıbın yerine aynı iskeletin başka bir biçimini kurdun mu ("sadece X değil" yerine "X'ten çok Y")?
+- Cümleleri birleştirirken kaynakta olmayan bir neden-sonuç ya da zaman sırası kurdun mu?
 - Kaynakta olmayan bir samimiyet, anı ya da okura seslenme ekledin mi?
 - Yaşayan bir sözcüğü ya da terimi "daha Türkçe" olsun diye değiştirdin mi?
 
@@ -99,13 +101,13 @@ Bulduklarını düzelterek son metni yaz.
 Teslim etmeden önce son metni korunacaklar listesiyle karşılaştır:
 - Her sayı, tarih ve özel isim yerinde ve aynı mı?
 - Her iddia aynı kesinlikte mi? Atıflar ("... göre") yerinde mi? Kaynakta olmayan bir özne, gerekçe ya da sonuç eklendi mi?
-- Silinen her şey gerçekten boş muydu? En çok bilgi, üçlü sıfat (YAPI-05), madde-düzyazı dönüşümü (BIC-01, BIC-02) ve cümle birleştirme (ASI-05) sırasında kaybolur.
+- Silinen her şey gerçekten boş muydu? En çok bilgi, üçlü sıfat (YAPI-05), madde-düzyazı dönüşümü (BIC-01, BIC-02) ve cümle birleştirme (ASI-05, ASI-06) sırasında kaybolur ya da değişir.
 - Sıralama, eş zamanlılık ve neden-sonuç ilişkileri aynı mı?
 - Register ve hitap aynı mı?
 
 Bir şüphe varsa kaynaktaki hâline dön. Anlamca güvenli ama biraz daha az akıcı bir metin, akıcı ama yanlış bir metinden her zaman iyidir.
 
-Kod çalıştırabiliyorsan ve metin uzunsa bu skill'in klasöründeki `scripts/tara.py` ikinci bir göz olur (yalnızca Python 3 standart kitaplığı): `python3 scripts/tara.py yeni.md --kaynak eski.md --register is` komutu yeni metinde kalan sayılabilir örüntüleri listeler, kaynaktaki sayıların, adreslerin, özel adların ve temkin ifadelerinin yerinde olup olmadığını da denetler. Script yalnızca sözcük düzeyinde bakar. Çıktısı bir aday listesidir, senin okumanın yerini tutmaz ve bulduğu her şeyi düzeltmek zorunda değilsin.
+Kod çalıştırabiliyorsan ve metin uzunsa bu skill'in klasöründeki `scripts/tara.py` ikinci bir göz olur (yalnızca Python 3 standart kitaplığı): `python3 scripts/tara.py yeni.md --kaynak eski.md --register is` komutu yeni metinde kalan sayılabilir örüntüleri listeler, kaynaktaki sayıların, adreslerin, özel adların ve temkin ifadelerinin yerinde olup olmadığını da denetler. Rakama ve kısaltmaya gelen eklerin okunuşa uyumunu da sayar. Script yalnızca sözcük düzeyinde bakar. Çıktısı bir aday listesidir, senin okumanın yerini tutmaz ve bulduğu her şeyi düzeltmek zorunda değilsin.
 
 ## Çıktı
 
@@ -169,7 +171,7 @@ Her örüntü bir varsayılan seçimi anlatır ve bir insan bunların her birini
 
 - **Metin zaten doğalsa** küçük düzeltmelerle (yazım, noktalama) yetin ve bunu bir cümleyle söyle. Yapacak bir şey yokken değişiklik üretme.
 - **Metin Türkçe değilse ve kullanıcı "Türkçeleştir" diyorsa** metni Türkçeye çevir. Çeviriyi baştan bu dosyadaki ilkelere uygun yaz, kelime kelime çeviri yapma. Çeviri olduğunu belirt.
-- **Kullanıcı sıfırdan Türkçe bir metin yazmanı istiyorsa** (bir konu, taslak ya da madde listesi verip "yaz" diyorsa) aynı ilkelerle yaz: Katalogdaki örüntüleri baştan kurma, cümleyi İngilizce düşünüp çevirme. Değişmez kuralların karşılığı burada kullanıcının verdiği bilgilerdir: Vermediği sayıyı, örneği ve iddiayı sen ekleme, eksik olan somut bilgiyi sor ya da metinde açıkça boş bırak.
+- **Kullanıcı sıfırdan Türkçe bir metin yazmanı istiyorsa** (bir konu, taslak ya da madde listesi verip "yaz" diyorsa) aynı ilkelerle yaz: Katalogdaki örüntüleri baştan kurma, cümleyi İngilizce düşünüp çevirme. Değişmez kuralların karşılığı burada kullanıcının verdiği bilgilerdir: Vermediği sayıyı, örneği ve iddiayı sen ekleme. Eksik somut bilgiyi sor ya da köşeli ayraçla yer tutucu bırak (*[eksik: teslim tarihi]*) ve metnin altında hangi yer tutucuların doldurulacağını söyle.
 - **Metin bir yanıtsa** (e-posta cevabı, kod incelemesi yorumu, mesaj) ve konuşmanın öncesi görünüyorsa OKU-01'e bak: Cevap başa gelsin, okurun zaten bildiği arka plan kısalsın. Konuşma görünmüyorsa yalnızca sırayı değiştir, silme.
 - **Karışık dil (Türkçe metin içinde İngilizce terim)** varsa terimlere dokunma. Yerleşik bir Türkçe karşılığı olsa bile terim kullanıcının tercihidir.
 - **Kod blokları, alıntılar, yasal metinden aktarılan maddeler** olduğu gibi kalır.
@@ -229,6 +231,7 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 - [YAPI-09 Yarık cümle ve arkadan eklenen açıklama](#yapi-09) · orta
 - [YAPI-10 Kimseyle tartışma](#yapi-10) · güçlü
 - [YAPI-11 Aynı sözcükle başlayan cümleler](#yapi-11) · tek başına zayıf
+- [YAPI-12 Aynı ekle biten yüklemler](#yapi-12) · tek başına zayıf
 - [SOZ-01 "Önemli bir rol oynamaktadır" ailesi](#soz-01) · güçlü
 - [SOZ-02 Geçiş ve bağlam klişeleri](#soz-02) · orta
 - [SOZ-03 Pekiştirme şişirmesi](#soz-03) · orta
@@ -244,6 +247,8 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 - [CEV-04 Gereksiz iyelik zamiri ve "bir"](#cev-04) · tek başına zayıf
 - [CEV-05 "bir şekilde" zarfları](#cev-05) · orta
 - [CEV-06 Okunuşa uymayan ek](#cev-06) · kural
+- [CEV-07 Arayüz ve pazarlama çevirisi](#cev-07) · orta
+- [CEV-08 Ad tamlaması yığını](#cev-08) · orta
 - [NOK-01 Cümle içinde uzun çizgi (—)](#nok-01) · güçlü
 - [NOK-02 "ve"den önce virgül](#nok-02) · kural
 - [NOK-03 İngilizce sayı ve yüzde biçimi](#nok-03) · kural
@@ -267,6 +272,7 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 - [ASI-03 Sahte samimiyet](#asi-03)
 - [ASI-04 Arı Türkçe merakı](#asi-04)
 - [ASI-05 Aşırı gömme](#asi-05)
+- [ASI-06 Birleştirirken ilişki uydurma](#asi-06)
 
 ---
 
@@ -395,6 +401,17 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 - **Güç:** tek başına zayıf
 - **Önce:** *Ekibimiz yeni depoyu mart ayında açtı. Ekibimiz teslim süresini iki güne indirdi. Ekibimiz şimdi de iade sürecini yeniliyor.*
 - **Sonra:** *Ekibimiz yeni depoyu mart ayında açıp teslim süresini iki güne indirdi. Şimdi de iade sürecini yeniliyor.*
+
+<a id="yapi-12"></a>
+#### YAPI-12 · Aynı ekle biten yüklemler
+
+- **Belirti:** Bir paragrafta üç ya da daha çok cümle art arda aynı ekle bitiyor: "-dır" ("...önemlidir. ...gereklidir. ...mümkündür."), "-mıştır", "-acaktır". Sıralı yüklemlerin her birinde ekin tekrarlanması da aynı izin küçük ölçeğidir: "hızlıdır ve güvenilirdir".
+- **Neden yapay:** Model her cümleyi ayrı bir tanım ya da tutanak satırı gibi kurar ve en resmî duran bitişi seçer. İngilizcedeki *is ... and is* dizilişi de ekin her yüklemde tekrarlanmasına yol açar. Türkçe ortak eki yalnızca son yükleme getirir.
+- **Ne yapmalı:** Bitişleri anlamın izin verdiği kadar çeşitlendirin: Biri fiil cümlesi, biri geniş zaman, registera uygunsa biri "-dır"sız isim cümlesi olabilir. Sıralı yüklemlerde ortak eki sonuncuya bırakın. "-mektedir" için YAPI-03'e, "-dır"ın ne zaman korunacağı için `cumle-turleri.md`, "Cümle mimarisi" bölümüne bakın.
+- **Dokunma:** Tanım ve sınıflandırma listeleri, sözlükçe, mevzuat maddeleri. Akademik metinde art arda iki üç tanım cümlesi.
+- **Güç:** tek başına zayıf
+- **Önce:** *Yeni kütüphane binası şehrin en büyük kütüphanesidir. Binadaki okuma salonu 400 kişiliktir. Salon hafta içi 22.00'ye kadar açıktır. Üyelik ücretsizdir ve kolaydır.*
+- **Sonra:** *Yeni kütüphane binası şehrin en büyük kütüphanesidir. Binadaki 400 kişilik okuma salonu hafta içi 22.00'ye kadar açık kalıyor. Üyelik ücretsiz ve kolaydır.*
 
 ---
 
@@ -557,13 +574,37 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 <a id="cev-06"></a>
 #### CEV-06 · Okunuşa uymayan ek
 
-- **Belirti:** Yabancı sözcüğe ya da kısaltmaya gelen ekin okunuşa değil yazılışa göre seçilmesi: "cache'ı", "Slack'de", "Chrome'yi", "TDK'ya".
-- **Neden yapay:** Model eki sözcüğün son harfine bakarak seçer. Türkçe yazan biri sözcüğü nasıl okuyorsa eki ona göre getirir.
-- **Ne yapmalı:** Eki okunuşa uydurun: "cache'i" (keş), "Slack'te" (silek), "Chrome'u" (krom). Kısaltmalarda kural TDK'dandır, yabancı sözcüklerde yerleşik uygulamadır. Bkz. `noktalama.md` §5. Terimin kendisine dokunmayın.
+- **Belirti:** Yabancı sözcüğe, kısaltmaya ya da rakama gelen ekin okunuşa değil yazılışa göre seçilmesi: "cache'ı", "Slack'de", "Chrome'yi", "TDK'ya", "2023'de", "%40'ü", "03.05'de".
+- **Neden yapay:** Model eki sözcüğün son harfine bakarak seçer, rakamda da çoğu zaman tahmin eder. Türkçe yazan biri sözcüğü nasıl okuyorsa eki ona göre getirir.
+- **Ne yapmalı:** Eki okunuşa uydurun: "cache'i" (keş), "Slack'te" (silek), "Chrome'u" (krom). Rakamda okunuşun son sözcüğüne bakın: "2023'te" (üç), "1500'den" (yüz), "%40'ı" (kırk), "03.05'te" (beş), "2000'li" (bin). Kısaltmalarda ve rakamlarda kural TDK'dandır, yabancı sözcüklerde yerleşik uygulamadır. Bkz. `noktalama.md` §5 ve §7. Terimin ve sayının kendisine dokunmayın.
 - **Dokunma:** Okunuşu kişiden kişiye değişen sözcükler ("SQL": es-kü-el ya da sikıl). Metindeki tercih tutarlıysa kalır.
 - **Güç:** kural
 - **Önce:** *Yayına almadan önce cache'ı temizleyip durumu Slack'de duyurduk.*
 - **Sonra:** *Yayına almadan önce cache'i temizleyip durumu Slack'te duyurduk.*
+- **Önce (rakam):** *Bakım 03.05'de başladı, kayıtların %40'ü 2024'de taşınmıştı.*
+- **Sonra (rakam):** *Bakım 03.05'te başladı, kayıtların %40'ı 2024'te taşınmıştı.*
+
+<a id="cev-07"></a>
+#### CEV-07 · Arayüz ve pazarlama çevirisi
+
+- **Belirti:** İngilizce arayüz, bülten ve tanıtım metninden kalıp kalıp aktarılmış sözler: "X ile tanışın" (*meet X*), "Başlamaya hazır mısınız?" (*ready to get started?*), "Mutlu cumalar!" (*happy Friday*), "bir tık uzağınızda" (*just a click away*), "hiç olmadığı kadar kolay" (*like never before*), "Daha fazlasını keşfedin" (*discover more*), "Sizin için buradayız" (*we're here for you*), "LinkedIn üzerinde paylaşın" (*share on LinkedIn*), "Sürüm 3.2 ile" (*with version 3.2*).
+- **Neden yapay:** Kalıbın her sözcüğü Türkçedir, ama Türkçe aynı işi başka bir söyleyişle görür. Okur bunu çevrilmiş bir arayüzün dili olarak tanır. Sürüm numarasının adın arkasına gelmesi de İngilizce sıradır.
+- **Ne yapmalı:** Türkçede aynı işi gören yerleşik söyleyişi kullanın: "X yayında" ya da "yeni X'i tanıtıyoruz", "hemen başlayabilirsiniz", "iyi cumalar", "tek tıkla", "LinkedIn'de paylaşın", "3.2 sürümüyle". Kalıp bilgi taşımıyorsa ("hiç olmadığı kadar") düz söyleyin. "Bir üst seviyeye taşımak" gibi mecazlar için SOZ-06'ya bakın.
+- **Dokunma:** Markanın tescilli sloganı. Metnin atıf yaptığı, arayüzde sabit duran düğme ve menü adları. Ürün adının parçası olan numara ("Windows 11").
+- **Güç:** orta
+- **Önce:** *Yeni raporlama paneliyle tanışın! Sürüm 3.2 ile birlikte raporlarınız artık hiç olmadığı kadar hızlı. Başlamaya hazır mısınız?*
+- **Sonra:** *Yeni raporlama paneli yayında. 3.2 sürümüyle raporlarınız artık daha hızlı. Hemen deneyebilirsiniz.*
+
+<a id="cev-08"></a>
+#### CEV-08 · Ad tamlaması yığını
+
+- **Belirti:** Ek almamış adlar art arda dizilip uzun bir ad öbeği kuruyor: "müşteri memnuniyet ölçüm anketi sonuç raporu", "kullanıcı kayıt süreci iyileştirme önerileri", "veri güvenliği risk değerlendirme toplantısı".
+- **Neden yapay:** İngilizcede adlar ek almadan üst üste dizilebilir (*customer satisfaction survey results report*). Türkçede üç adı aşan belirtisiz tamlama zinciri, okurun hangi adın hangisini nitelediğini kendisinin çözmesini gerektirir.
+- **Ne yapmalı:** Ek almamış en çok üç adı art arda bırakın. Fazlasını tamlayan ekiyle, sıfat-fiille ya da hâl ekiyle açın: "müşteri memnuniyetini ölçen anketin sonuç raporu". Eylemi kimin yaptığı yazmıyorsa sıfat-fiile özne eklemeyin ("yaptığımız anket" değil, "yapılan anket").
+- **Dokunma:** Kurum, birim ve ürün adları ("Bilgi İşlem Daire Başkanlığı"). Alanda yerleşik terimler ("kan şekeri ölçüm cihazı"). Tablo ve form başlıkları.
+- **Güç:** orta
+- **Önce:** *Ekte müşteri memnuniyet ölçüm anketi sonuç raporunu ve kullanıcı kayıt süreci iyileştirme önerilerini bulabilirsiniz.*
+- **Sonra:** *Ekte müşteri memnuniyetini ölçen anketin sonuç raporunu ve kullanıcı kayıt sürecini iyileştirme önerilerini bulabilirsiniz.*
 
 ---
 
@@ -776,10 +817,10 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 <a id="yaz-05"></a>
 #### YAZ-05 · Büyük harf
 
-- **Belirti:** "Kasım ayında" (genel zaman), "Türk Lirası" (para birimi), "İstanbul İli", iki noktadan sonra öbeğin büyük harfle başlaması.
+- **Belirti:** "Kasım ayında" (genel zaman), "Türk Lirası" (para birimi), "İstanbul İli", iki noktadan sonra öbeğin büyük harfle başlaması, sözcükleri büyük harfle başlayan başlıkta bağlacın da büyük yazılması ("Yapay Zekâ Ve Gelecek").
 - **Neden yapay:** İngilizcede ay adları ve para birimi adları büyük harfle yazılır, iki noktadan sonra da büyük harf olağandır. Modeller bu alışkanlığı Türkçeye taşır.
 - **Ne yapmalı:** Bkz. `noktalama.md` §3 ve §6.
-- **Dokunma:** Başlıkların büyük harf düzeni (metin içinde tutarlıysa).
+- **Dokunma:** Başlıkların büyük harf düzeni (metin içinde tutarlıysa). Bağlaç ve soru eki bunun dışındadır.
 - **Güç:** kural
 - **Önce:** *Fiyatlar Kasım ayında 500 Türk Lirası'na çıkacak. Üç seçenek var: Aylık, yıllık ve ömür boyu.*
 - **Sonra:** *Fiyatlar kasım ayında 500 Türk lirasına çıkacak. Üç seçenek var: aylık, yıllık ve ömür boyu.*
@@ -799,7 +840,7 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 
 ### Aşırı düzeltme
 
-Bu bölümdeki örüntüler kaynak metinde değil, **düzeltilmiş metinde** aranır. Bir izi silerken yerine yenisini koymak, izi bırakmaktan daha kötüdür: Metin hem değişmiş hem de yine yapay kalmış olur. Yeniden yazımı bitirdikten sonra çıktıyı bu beş soruyla okuyun. Buradaki bloklar önce/sonra yerine kaynak, aşırı düzeltme ve yerinde düzeltme üçlüsünü gösterir.
+Bu bölümdeki örüntüler kaynak metinde değil, **düzeltilmiş metinde** aranır. Bir izi silerken yerine yenisini koymak, izi bırakmaktan daha kötüdür: Metin hem değişmiş hem de yine yapay kalmış olur. Yeniden yazımı bitirdikten sonra çıktıyı bu altı soruyla okuyun. Buradaki bloklar önce/sonra yerine kaynak, aşırı düzeltme ve yerinde düzeltme üçlüsünü gösterir.
 
 <a id="asi-01"></a>
 #### ASI-01 · Yedek sözcük tiki
@@ -856,6 +897,17 @@ Bu bölümdeki örüntüler kaynak metinde değil, **düzeltilmiş metinde** ara
 - **Aşırı düzeltme:** *Geçen ay yayınladığımız, faturaları tarayan ve hataları işaretleyen, bizim geliştirdiğimiz aracı kullanabilirsiniz.* (Ayrıca "kullanabilirsiniz" kaynakta yok.)
 - **Yerinde düzeltme:** *Faturaları tarayıp hataları işaretleyen bir araç geliştirdik. Geçen ay yayınladık.*
 
+<a id="asi-06"></a>
+#### ASI-06 · Birleştirirken ilişki uydurma
+
+- **Belirti:** Kısa cümleler birleştirilirken kaynakta olmayan bir ilişki kuruluyor. Yan yana verilmiş iki olgu "-dığı için", "-ınca", "-arak", "bu yüzden" ile neden-sonuç ya da zaman sırasına bağlanıyor. "-ıp" ile birleştirilen olumsuz cümlede olumsuzluğun kapsamı değişiyor: "Raporu okudu ama onaylamadı." → "Raporu okuyup onaylamadı." (İkisini de yapmadı diye de okunur.)
+- **Neden yapay:** Tekdüzeliği kırmak için yapılan birleştirme, olgular arasına yazarın kurmadığı bir yorum ekler. Akıcı cümle bu yorumu inandırıcı da gösterir. Değişmez kurallar açısından bu, bilgi eklemektir.
+- **Ne yapmalı:** Kaynak ilişkiyi söylemiyorsa olguları virgülle ya da ayrı cümleyle bırakın. Zarf-fiilin anlamını denetleyin: "-ınca" zaman, "-arak" yol ya da tarz, "-dığı için" neden bildirir. Olumsuz yüklemde "-ıp" yerine "ama" ya da iki ayrı yüklem kullanın. Bkz. `cumle-turleri.md`, "Cümle mimarisi".
+- **Dokunma:** Kaynakta "bu yüzden", "sonra", "-dığı için" gibi açık bir bağ varsa birleştirme serbesttir.
+- **Kaynak:** *Mart ayında fiyatları güncelledik. Nisanda satışlar %12 düştü.*
+- **Aşırı düzeltme:** *Mart ayında fiyatları güncellediğimiz için nisanda satışlar %12 düştü.*
+- **Yerinde düzeltme:** *Mart ayında fiyatları güncelledik, nisanda satışlar %12 düştü.*
+
 ---
 
 ### Yeni örüntü şablonu
@@ -882,7 +934,7 @@ Aşağıdaki bloğu kopyalayın, uygun kategoriye ekleyin, sıradaki numarayı v
 
 ## Cümle çeşitliliği araç kutusu
 
-Ayrıntılı tanımlar ve kaynakça için deponun `kaynaklar/cumle-turleri.md` dosyasına bakın. Bu dosya yalnızca yeniden yazarken lazım olanı içerir: Tekdüze bir paragrafı hangi yapılarla kırabilirsiniz ve her yapı hangi registerda yerindedir?
+Ayrıntılı tanımlar ve kaynakça için deponun `kaynaklar/cumle-turleri.md` dosyasına bakın. Bu dosya yalnızca yeniden yazarken lazım olanı içerir: Tekdüze bir paragrafı hangi yapılarla kırabilirsiniz ve her yapı hangi registerda yerindedir? Sondaki "Cümle mimarisi" bölümü cümlenin iskeletine bakar: odak, sıfat-fiil, zarf-fiilin sınırları, "-dır" ile "-mektedir" ayrımı ve "-mış".
 
 ### Önce teşhis
 
@@ -943,6 +995,62 @@ Sütunlar: G = gündelik/blog/sosyal, İ = iş e-postası/ürün metni, A = akad
 **7. Adlaştırma zinciri → doğrudan çekim**
 - Önce: *Formun doldurulmasının ardından onay işleminin yapılması gerekmektedir.*
 - Sonra: *Form doldurulduktan sonra onaylanmalıdır.*
+
+### Cümle mimarisi
+
+Sözcükleri değiştirmek, İngilizce düşünülmüş bir cümleyi Türkçe yapmaz. Bu bölüm cümlenin iskeletine bakar: Neyin nereye konduğu, iki cümlenin neyle bağlandığı ve hangi ekin ne söylediği. Her başlıkta önce kural, sonra sınırı var. Sınırı olmayan bir kural yeni bir tik üretir.
+
+#### 1. Konu başta, odak yüklemin önünde
+
+Türkçede cümlenin başı bilinen konuyu ve zaman-yer çerçevesini taşır. Yüklemin hemen önü yeni ya da vurgulanan bilgiye ayrılmıştır, cümle vurgusu oraya düşer. Yüklemden sonraya yalnızca bağlamdan bilinen bilgi gelir.
+
+- *Sözleşmeyi dün **avukatımız** imzaladı.* (Kim imzaladı?)
+- *Sözleşmeyi avukatımız **dün** imzaladı.* (Ne zaman?)
+
+Vurguyu "Asıl önemli olan şey ..." gibi bir dolguyla ya da kalın yazıyla vermek yerine öğeyi yüklemin önüne alın (bkz. YAPI-09). Kaynakta hangi öğenin vurgulandığını okuyun, vurguyu kaydırmak da anlamı kaydırır.
+
+- **Belirtisiz nesne yüklemden ayrılmaz:** *Müşteriye teklif gönderdik.* doğrudur, *Teklif müşteriye gönderdik.* bozuktur. Belirtili nesne serbesttir: *Teklifi müşteriye gönderdik.* / *Müşteriye teklifi gönderdik.*
+- **Uzun öğe önce:** Uzun bir öğe kısa öğeden önce gelince cümle rahatlar. *Geçen çeyrekte toplanan bütün anket yanıtlarını analiz ekibine ilettik.* cümlesi, *Analiz ekibine geçen çeyrekte toplanan bütün anket yanıtlarını ilettik.* cümlesinden kolay okunur.
+
+#### 2. Niteleyen adın önünde
+
+İngilizce niteleyeni adın arkasına ekler, model de bunu ya ikinci bir cümleyle ("Bir form hazırladık. Bu form ...") ya da "ki" ile taşır. Türkçe niteleyeni sıfat-fiille adın önüne koyar.
+
+- **Sıfat-fiil seçimi:** Ad yan cümlenin öznesiyse "-an": *raporu hazırlayan ekip*. Değilse "-dığı/-acağı" ve iyelik eki: *ekibin hazırladığı rapor*, *yarın açacağımız şube*. İkisini karıştırmak cümleyi bozar (*ekibin hazırlayan rapor*).
+- **"ki"li tümleç:** *Gördük ki kullanıcılar bu ekranı açmıyor.* → *Kullanıcıların bu ekranı açmadığını gördük.* Sınır: "öyle ... ki" sonuç yapısı yerleşik Türkçedir (*Öyle kalabalıktı ki içeri giremedik.*), dokunmayın.
+- **Gömme sınırı:** Bir adın önünde en çok iki yan cümle (bkz. ASI-05).
+
+#### 3. Zarf-fiilin üç sınırı
+
+Zarf-fiil ("-ıp, -ınca, -dıkça, -arak, -madan, -ken") iki yüklemi tek akışa bağlar ve "ve" tekelini kırar. Üç durumda anlamı bozar:
+
+- **Gizli özne:** Zarf-fiilli bölümün öznesi ana cümlenin öznesi sayılır. Özneler farklıysa iki yüklem kullanın (bkz. aşağıdaki Uyarılar).
+- **Olumsuzluğun kapsamı:** Ana yüklemdeki olumsuzluk "-ıp"lı eyleme de yayılabilir. *Teklifi inceleyip kabul etmedi.* hem "inceledi, kabul etmedi" hem "ikisini de yapmadı" diye okunur. Yalnızca ikinci eylem olumsuzsa açık yazın: *Teklifi inceledi ama kabul etmedi.*
+- **İlişki uydurma:** "-ınca" zaman sırası, "-dığı için" neden, "-arak" yol bildirir. Kaynak yalnızca iki olguyu yan yana koyuyorsa bunlardan birini seçmek bilgi eklemektir (bkz. ASI-06). Virgül ya da iki cümle güvenlidir.
+
+#### 4. "-mektedir" ile "-dır" ayrı sorunlardır
+
+- **"-mektedir"** fiil çekimidir. Akademik ve resmî metin dışında "-yor" ya da geniş zaman olur: *Sistem verileri gece yedeklemektedir.* → *Sistem verileri gece yedekliyor.* (bkz. YAPI-03)
+- **İsim cümlesindeki "-dır"** bildirme ekidir, "-yor"a çevrilmez. Tanım ve sınıflandırmada korunur: *Bu belge bir taslaktır.* Anlatı akışında seyreltilir, art arda gelince metni ders kitabına çevirir (bkz. YAPI-12). Düşürüldüğünde ton gündelikleşir, bu yüzden resmî metinde düşürmeyin.
+- **"-dır" tahmin de bildirir:** *Toplantı bitmiştir.* gündelik dilde "herhalde bitti" diye de okunur. Gündelik bir metne eklenen "-dır" ya resmîlik ya belirsizlik katar.
+- **Ortak ek sonda:** *Kurulum hızlıdır ve kolaydır.* → *Kurulum hızlı ve kolaydır.*
+
+#### 5. Görülen ve öğrenilen geçmiş: "-dı" ile "-mış"
+
+Türkçe, olaya tanık olunup olunmadığını fiilin ekinde ayırır. İngilizce ayırmaz, bu yüzden model neredeyse hiç "-mış" kullanmaz.
+
+- Kayıttan, başkasından ya da sonradan öğrenilen olay gündelik ve blog metninde "-mış"la doğal durur: *Kayıtlara göre sunucu gece iki kez yeniden başlamış.*
+- Resmî rapor ve tutanakta kayıtla kesinleşmiş olgu için "-dı" olağandır.
+- **Sınır:** Kip bilgi taşır. Kaynaktaki "-dı"yı "-mış"a çevirmek yazarın tanıklığını, "-mış"ı "-dı"ya çevirmek temkini siler (değişmez kural 1). Kipe ancak kaynak olayın nasıl öğrenildiğini açıkça söylüyorsa ya da metni sıfırdan yazıyorsanız karar verin.
+
+#### 6. Zamir düşürme ve "kendi"
+
+- Kişi eki özneyi zaten taşır. Açıkça söylenen özne zamiri karşıtlık bildirir: *Biz gönderdik.* "başkası değil, biz" demektir. İngilizcenin zorunlu öznesini taşıyan zamiri silin, karşıtlık varsa koruyun (bkz. CEV-04).
+- *own* çevirisi olan "kendi" çoğu zaman fazladır: *Kullanıcılar kendi hesaplarına kendi şifreleriyle girer.* → *Kullanıcılar hesaplarına kendi şifreleriyle girer.*
+
+#### 7. Zamanda tutarlılık
+
+Genel doğrular için geniş zaman da şimdiki zaman da doğaldır. Geniş zaman daha tanımsal durur, teknik belgede ve kılavuzda onu seçin: *Uygulama ayarları açılışta okur.* Aynı paragrafta aynı türden bilgiyi anlatırken ikisini karıştırmayın.
 
 ### Uyarılar
 
@@ -1051,6 +1159,7 @@ Satır başındaki diyalog çizgisine dokunmayın.
 - **Kurum ve kuruluş adlarına gelen ekler ayrılmaz** (TDK): *Türk Dil Kurumuna, İstanbul Üniversitesinde*. Kısaltması kesme alır: *İÜ'de*.
 - **Yapım ekleri ve çoğul eki ayrılmaz** (TDK): *Türkçe, İstanbullu, Avrupalılar*.
 - Kısaltmaya gelen ek okunuşa uyar (TDK): *TDK'ye* ("te-de-ke"), *NATO'ya*, *ABD'de* ("a-be-de").
+- Rakama gelen ek, sayının okunuşundaki son sözcüğe uyar (TDK): *2023'te* (üç), *1500'den* (yüz), *%40'ı* (kırk), *2000'li* (bin), *10'uncu* (on). Saat için bkz. §7.
 - Yabancı özel adlara ve Türkçeleşmemiş terimlere gelen ek de yazılışa değil okunuşa uyar (yerleşik uygulama): *Slack'te*, *cache'i*, *Chrome'u*. Okunuşu kişiden kişiye değişen sözcüklerde metnin kendi içinde tutarlı olmasına bakın.
 
 ### 6. Büyük harf
@@ -1058,6 +1167,7 @@ Satır başındaki diyalog çizgisine dokunmayın.
 - Ay ve gün adları **belirli bir tarih** bildiriyorsa büyük, genel zaman bildiriyorsa küçük harfle başlar (TDK): *3 Kasım'da* / *kasımda*.
 - "il, ilçe, şehir" özel adın parçası değilse küçük harfle başlar (TDK): *İzmir ili*.
 - Para birimleri küçük harfle başlar (TDK): *lira, dolar, avro*.
+- Sözcüklerin ilk harfi büyük yazılan başlıklarda "ve, ile, veya, yahut, ya, ki, da/de" bağlaçları ve "mı/mi" soru eki küçük kalır (TDK): *Suç ve Ceza*. Başlığın tamamı büyük yazılmışsa bunlar da büyük yazılır. Blog, belge ve e-posta ara başlığında yalnızca ilk sözcüğü büyük yazmak daha doğal durur.
 - Yön bildiren "doğu/batı" küçük, kavram bildiren "Doğu/Batı" büyük harfle başlar (TDK).
 
 ### 7. Sayılar

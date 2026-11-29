@@ -1,7 +1,7 @@
 {
   "name": "turkish-humanizer",
   "description": "Türkçe metinleri yapay zeka izlerinden arındırıp doğal bir insan yazısına dönüştürür.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": {
     "name": "Enes Ozturk"
   },
