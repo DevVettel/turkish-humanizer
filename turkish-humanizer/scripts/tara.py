@@ -172,7 +172,179 @@ SOZLUK_KURALLARI = [
     ("YAZ-02", "ki", r"\bdemekki\b|\bhalbuki\b|\b(?:yarın|bugün|dün|masada|evde|burada|orada) ki\b", False),
     ("YAZ-06", "Sık yazım hataları",
      r"\bbirşey\w*|\bherşey\w*|\bhiç bir\b|\bbir çok\b|\bbir kaç\b|\bpekçok\b|\byada\b|\byanlız\w*|\bherkez\b", False),
+    ("YAPI-12", "Aynı ekle biten yüklemler",
+     r"\b(?!(?:yıl|ay|hafta|gün|saat|sene|asır)l[ae]rd[ıi]r\b)[^\W\d_]{3,}[dt][ıiuü]r,? (?:ve|veya|ile) [^\W\d_]{3,}[dt][ıiuü]r\b",
+     False),
+    ("CEV-07", "Arayüz ve pazarlama çevirisi",
+     r"\bbaşlamaya hazır mısın(?:ız)?\b|\bmutlu (?:pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar)(?:lar|ler)\b"
+     r"|\bile tanışın\b|\bbir tık(?:lama)? uzağınızda\b|\bhiç olmadığı kadar\b|\bsizin için buradayız\b"
+     r"|\bdaha fazlasını keşfe\w*|\b(?:whatsapp|linked[iı]n|instagram|facebook|twitter|telegram|x) üzerinde (?:paylaş|gönder)\w*"
+     r"|\bgeri bildiriminiz bizim için (?:çok )?değerli\w*", False),
 ]
+
+# Ad + sürüm numarası sırası ("Sürüm 2.4 ile"): başlık ve tablo dışındaki düzyazıda aranır.
+SURUM_SIRASI = re.compile(r"\b(sürüm|versiyon|güncelleme|yama)\s+v?(\d+(?:\.\d+)+)(?:['’][^\W\d_]+)?(?= |[.,;:!?)]|$)", re.M)
+SURUM_IYELIGI = {"sürüm": "sürümü", "versiyon": "versiyonu", "güncelleme": "güncellemesi", "yama": "yaması"}
+
+# ---------------------------------------------------------------- okunuşa göre ek (CEV-06)
+
+UNLULER = "aeıioöuü"
+KALIN_UNLULER = "aıou"
+SERT_UNSUZLER = "fstkçşhp"
+_DAR = {"a": "ı", "ı": "ı", "o": "u", "u": "u", "e": "i", "i": "i", "ö": "ü", "ü": "ü"}
+_BIRLER = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
+_ONLAR = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
+
+# Harf harf okunan kısaltmalar ve okunuşu yerleşik yabancı sözcükler: yalnızca son hece önemli.
+# Okunuşu kişiden kişiye değişenler (SQL, API, PDF, branch) bilerek yok.
+KISALTMA_OKUNUSU = {
+    "TDK": "ke", "THY": "ye", "SGK": "ke", "KDV": "ve", "TBMM": "me", "PTT": "te", "TRT": "te",
+    "ÖSYM": "me", "ABD": "de", "AB": "be", "BM": "me", "AVM": "me", "İBB": "be", "KVKK": "ke",
+    "TC": "ce", "TL": "le", "USB": "be", "ODTÜ": "tü", "İTÜ": "tü", "KOBİ": "bi", "YÖK": "yök",
+    "TÜBİTAK": "tak", "TÜİK": "tüik", "NATO": "to", "UNESCO": "ko", "MEB": "meb",
+}
+YABANCI_OKUNUSU = {
+    "cache": "keş", "slack": "slek", "chrome": "krom", "google": "gugıl", "excel": "eksel",
+    "youtube": "yutub", "facebook": "feysbuk", "github": "githab", "docker": "dokır", "python": "paytın",
+    "iphone": "ayfon", "windows": "vindovs", "linux": "linuks", "notion": "noşın", "zoom": "zum",
+    "whatsapp": "vatsap", "outlook": "autluk", "commit": "komit", "update": "apdeyt",
+    "feedback": "fidbek", "cookie": "kuki", "request": "rikuest", "push": "puş", "redis": "redis",
+}
+SAYI_EKI = re.compile(r"(?<![\w.,:])(%?)(\d+(?:[.:]\d+)*)(?:,(\d+))?['’]([^\W\d_]+)")
+KISALTMA_EKI = re.compile(
+    r"(?<![\w])(" + "|".join(sorted(map(re.escape, KISALTMA_OKUNUSU), key=len, reverse=True)) + r")['’]([^\W\d_]+)")
+YABANCI_EKI = re.compile(
+    r"(?<![\w])(" + "|".join(sorted(YABANCI_OKUNUSU, key=len, reverse=True)) + r")['’]([^\W\d_]+)")
+
+
+def sayi_okunusu(n):
+    """Sayının okunuşundaki son sözcük: 2023 → üç, 1500 → yüz, 40 → kırk, 2000 → bin."""
+    if n == 0:
+        return "sıfır"
+    if n % 10:
+        return _BIRLER[n % 10]
+    if n % 100:
+        return _ONLAR[n % 100 // 10]
+    if n % 1000:
+        return "yüz"
+    for ad in ("bin", "milyon", "milyar", "trilyon"):
+        n //= 1000
+        if n % 1000:
+            return ad
+    return None
+
+
+def _sayi_metni_okunusu(tam, ondalik):
+    if ondalik:
+        return sayi_okunusu(int(ondalik))
+    saat = re.fullmatch(r"(\d{1,2})[.:](\d{2})", tam)
+    if saat:  # 14.30 → otuz, 14.00 → dört
+        return sayi_okunusu(int(saat.group(1)) if saat.group(2) == "00" else int(saat.group(2)))
+    tarih = re.fullmatch(r"\d{1,2}\.\d{1,2}\.(\d{4})", tam)
+    if tarih:  # 14.03.2024 → dört
+        return sayi_okunusu(int(tarih.group(1)))
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+|\d+", tam):
+        return sayi_okunusu(int(tam.replace(".", "")))
+    return None  # sürüm numarası, IP adresi vb.
+
+
+def beklenen_ek(okunus, ek):
+    """Okunuşa göre ekin başının ne olması gerektiğini bulur.
+
+    Ek doğruysa None, değilse düzeltilmiş eki döndürür. Yalnızca ekin ilk biçim
+    birimine bakar: ünlü uyumu, d/t sertleşmesi ve kaynaştırma ünsüzü.
+    """
+    ek = kucult(ek)
+    unluler = [h for h in okunus if h in UNLULER]
+    if not unluler or len(ek) < 1:
+        return None
+    son = unluler[-1]
+    A = "a" if son in KALIN_UNLULER else "e"
+    I = _DAR[son]
+    unluyle = okunus[-1] in UNLULER
+    D = "t" if okunus[-1] in SERT_UNSUZLER else "d"
+    ilk, ikinci = ek[0], ek[1:2]
+    if ilk in "dt" and ikinci and ikinci in "ae":            # -DA, -DAn, -DAki
+        uzunluk, dogru = 2, D + A
+    elif ilk in "dt" and ikinci and ikinci in "ıiuü":        # -DIr, -DI
+        uzunluk, dogru = 2, D + I
+    elif ek[:3] in ("lar", "ler"):                            # çoğul
+        uzunluk, dogru = 3, "l" + A + "r"
+    elif ilk == "l" and ikinci and ikinci in "ıiuü":         # -lI, -lIk
+        uzunluk, dogru = 2, "l" + I
+    elif ilk == "l" and ikinci and ikinci in "ae":           # -lA (ile)
+        uzunluk, dogru = 2, ("yl" if unluyle else "l") + A
+    elif ek[:2] == "yl":                                      # -(y)lA
+        uzunluk, dogru = 3, ("yl" if unluyle else "l") + A
+    elif ilk == "y" and ikinci and ikinci in "ae":           # -(y)A
+        uzunluk, dogru = 2, ("y" if unluyle else "") + A
+    elif ilk == "y" and ikinci and ikinci in "ıiuü":         # -(y)I
+        uzunluk, dogru = 2, ("y" if unluyle else "") + I
+    elif ilk == "n" and ikinci and ikinci in "ıiuü" and ek[2:3] == "n":  # -(n)In
+        uzunluk, dogru = 2, ("n" if unluyle else "") + I
+    elif ilk == "s" and ikinci and ikinci in "ıiuü":         # -(s)I, -sIz: yalnız ünlüye bakılır
+        uzunluk, dogru = 2, "s" + I
+    elif ilk in UNLULER:
+        if unluyle:  # kaynaştırma ünsüzü eksik
+            tamlayan = ek[1:2] == "n" and (len(ek) == 2 or ek[2] not in UNLULER)
+            uzunluk, dogru = 1, ("n" + I) if tamlayan else ("y" + (A if ilk in "ae" else I))
+        else:
+            uzunluk, dogru = 1, A if ilk in "ae" else I
+    else:
+        return None
+    if ek[:uzunluk] == dogru:
+        return None
+    return dogru + ek[uzunluk:]
+
+
+def okunus_bulgulari(temiz):
+    """(konum, kesit) listesi: sayıya, kısaltmaya ya da yabancı sözcüğe okunuşa uymayan ek gelmiş."""
+    bulgular = []
+
+    def denetle(e, govde, okunus, ek):
+        if not okunus:
+            return
+        dogru = beklenen_ek(okunus, ek)
+        if dogru:
+            ayrac = temiz[e.start(len(e.groups())) - 1]
+            bulgular.append((e.start(), f"{govde}{ayrac}{ek} → {govde}{ayrac}{dogru} (okunuş: …{okunus})"))
+
+    for e in SAYI_EKI.finditer(temiz):
+        govde = temiz[e.start():e.start(4) - 1]
+        denetle(e, govde, _sayi_metni_okunusu(e.group(2), e.group(3)), e.group(4))
+    for e in KISALTMA_EKI.finditer(temiz):
+        denetle(e, e.group(1), KISALTMA_OKUNUSU[e.group(1)], e.group(2))
+    kucuk = kucult(temiz)
+    for e in YABANCI_EKI.finditer(kucuk):
+        denetle(e, temiz[e.start(1):e.end(1)], YABANCI_OKUNUSU[e.group(1)], temiz[e.start(2):e.end(2)])
+    return sorted(bulgular)
+
+
+# ---------------------------------------------------------------- cümle sonu (YAPI-12)
+
+DIR_BENZERI = {"yıllardır", "aylardır", "haftalardır", "günlerdir", "saatlerdir", "senelerdir", "asırlardır",
+               "dakikalardır", "sabahtır", "akşamdır", "bugündür", "dündür"}
+
+
+def cumle_sonu(cumle):
+    """Cümlenin hangi ekle bittiğini sınıflar. -mektedir YAPI-03'e bırakılır."""
+    sozcukler = re.findall(r"[^\W\d_]+", kucult(cumle))
+    if not sozcukler or not re.search(r"\.[\"”’)]*$", cumle.strip()):
+        return None
+    son = sozcukler[-1]
+    if re.search(r"m[ae]kt[ae]d[ıi]r(?:l[ae]r)?$", son):
+        return None
+    if re.search(r"m[ıiuü]şt[ıiuü]r(?:l[ae]r)?$", son):
+        return "-mıştır"
+    if re.search(r"[ae]c[ae]kt[ıi]r(?:l[ae]r)?$", son):
+        return "-acaktır"
+    if len(son) >= 5 and son not in DIR_BENZERI and re.search(r"[dt][ıiuü]r(?:l[ae]r)?$", son):
+        return "-dır"
+    return None
+
+
+# Başlıkta büyük harfle yazılmış bağlaç ("Yapay Zekâ Ve Gelecek"). Tamamı büyük başlıkta olağandır.
+BASLIK_BAGLACI = re.compile(r"(?<=\s)(Ve|Veya|Yahut|İle|Ya|Da|De|Ki|Mı|Mi|Mu|Mü)(?=[\s?]|$)")
 
 # Satır başına bakan, ham metin (biçim işaretleri duruyorken) üzerinde çalışan kurallar.
 BICIM_KURALLARI = [
@@ -277,6 +449,33 @@ def tara(metin, register="gundelik"):
         if p_kucuk.count("tarafından") >= 2:
             rapor.ekle("CEV-03", "\"tarafından\" ve \"için\" yığılması", satir,
                        f"Bu paragrafta \"tarafından\" ×{p_kucuk.count('tarafından')}", olagan=resmi)
+
+        # YAPI-12: Art arda en az üç cümle aynı ekle bitiyor.
+        en_uzun, sinif, dizi, onceki = 0, None, 0, None
+        for c in cumle_listesi:
+            simdiki = cumle_sonu(c)
+            dizi = dizi + 1 if simdiki and simdiki == onceki else (1 if simdiki else 0)
+            onceki = simdiki
+            if dizi > en_uzun:
+                en_uzun, sinif = dizi, simdiki
+        if en_uzun >= 3:
+            rapor.ekle("YAPI-12", "Aynı ekle biten yüklemler", satir,
+                       f"{en_uzun} cümle art arda \"{sinif}\" ile bitiyor", olagan=resmi and en_uzun < 4)
+
+    for e in SURUM_SIRASI.finditer(kucult(duz)):
+        rapor.ekle("CEV-07", "Arayüz ve pazarlama çevirisi", _satir(duz, e.start()),
+                   f"{duz[e.start():e.end()]} (sayı adın önüne gelir: \"{e.group(2)} {SURUM_IYELIGI[e.group(1)]}\")")
+
+    for konum_, kesit in okunus_bulgulari(temiz):
+        rapor.ekle("CEV-06", "Okunuşa uymayan ek", _satir(temiz, konum_), kesit)
+
+    for e in BASLIK.finditer(temiz):
+        govde = re.sub(r"^\s*#+\s*", "", e.group(0)).strip()
+        if govde.upper() == govde:
+            continue
+        for b in BASLIK_BAGLACI.finditer(govde):
+            rapor.ekle("YAZ-05", "Büyük harf", _satir(temiz, e.start()),
+                       f"{govde} (başlıkta \"{b.group(1)}\" küçük yazılır)")
 
     # YAPI-11: Liste içermeyen paragraflarda aynı sözcükle başlayan cümleler.
     konum = 0

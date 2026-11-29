@@ -127,6 +127,65 @@ class Kurallar(unittest.TestCase):
         self.assertIn("YAPI-01", kimlikler(" ".join([cumle] * 6)))
 
 
+class Okunus(unittest.TestCase):
+    def kesitler(self, metin):
+        return [y["kesit"] for b in tara.tara(metin)["bulgular"] if b["kimlik"] == "CEV-06" for y in b["yerler"]]
+
+    def test_sayi_okunusu(self):
+        beklenen = {0: "sıfır", 3: "üç", 40: "kırk", 100: "yüz", 1500: "yüz", 2000: "bin", 2023: "üç",
+                    10_000: "bin", 2_000_000: "milyon", 90: "doksan"}
+        for sayi, sozcuk in beklenen.items():
+            with self.subTest(sayi=sayi):
+                self.assertEqual(tara.sayi_okunusu(sayi), sozcuk)
+
+    def test_rakama_yanlis_ek(self):
+        kesitler = self.kesitler("Rapor 2023'de çıktı, %40'ü kadındı. Bakım 02.40'da başladı, 2'i aldık, 5'nin yarısı.")
+        self.assertEqual(len(kesitler), 5)
+        self.assertIn("2023'de → 2023'te", kesitler[0])
+        self.assertIn("02.40'da → 02.40'ta", kesitler[2])
+
+    def test_rakama_dogru_ek(self):
+        metin = ("2015'te kurulduk. %8'den %3'e düştü. 1990'larda, 2000'li yıllarda. 4'üncü ve 2'nci sırada. "
+                 "6'sı geldi. 14.00'te ve 09.15'te başlar. 14.03.2024'te imzalandı. 1.500'den fazla. v2.5'te düzeldi.")
+        self.assertEqual(self.kesitler(metin), [])
+
+    def test_kisaltma_ve_yabanci_sozcuk(self):
+        self.assertEqual(len(self.kesitler("Sonuç TDK'ya bildirildi. cache'ı temizleyip Slack'de duyurduk.")), 3)
+        self.assertEqual(self.kesitler("Sonuç TDK'ye, ABD'ye, NATO'ya bildirildi. cache'i temizleyip Slack'te, "
+                                       "Windows'ta ve WhatsApp'tan duyurduk. 100 TL'ye aldık."), [])
+
+    def test_okunusu_degisken_sozcuge_dokunulmaz(self):
+        self.assertEqual(self.kesitler("SQL'e baktık, API'ye istek attık."), [])
+
+
+class YeniKurallar(unittest.TestCase):
+    def test_baslikta_buyuk_baglac(self):
+        self.assertIn("YAZ-05", kimlikler("## Yapay Zekâ Ve Gelecek\n\nMetin.\n"))
+        self.assertNotIn("YAZ-05", kimlikler("## Yapay Zekâ ve Gelecek\n\nMetin.\n"))
+        self.assertNotIn("YAZ-05", kimlikler("## YAPAY ZEKÂ VE GELECEK\n\nMetin.\n"))
+
+    def test_ayni_ekle_biten_cumleler(self):
+        metin = "Bina şehrin en büyük kütüphanesidir. Salon 400 kişiliktir. Salon geç saate kadar açıktır."
+        self.assertIn("YAPI-12", kimlikler(metin))
+        self.assertIn("YAPI-12", kimlikler(metin, "akademik", olagan=True))
+        self.assertNotIn("YAPI-12", kimlikler("Bina büyüktür. Salon 400 kişilik. Salon geç saate kadar açıktır."))
+
+    def test_sure_bildiren_dir_sayilmaz(self):
+        metin = "Bu evde yıllardır oturuyoruz. Kedi aylardır. Bahçe haftalardır."
+        self.assertNotIn("YAPI-12", kimlikler(metin))
+
+    def test_grup_cekimi(self):
+        self.assertIn("YAPI-12", kimlikler("Kurulum hızlıdır ve kolaydır."))
+        self.assertNotIn("YAPI-12", kimlikler("Kurulum hızlı ve kolaydır."))
+
+    def test_arayuz_cevirisi(self):
+        for metin in ("Yeni panelle tanışın: Yeni panel ile tanışın!", "Başlamaya hazır mısınız?", "Mutlu cumalar!",
+                      "Sürüm 3.2 ile gelen yenilikler.", "Bağlantıyı LinkedIn üzerinde paylaşın."):
+            with self.subTest(metin=metin):
+                self.assertIn("CEV-07", kimlikler(metin))
+        self.assertNotIn("CEV-07", kimlikler("## Sürüm 3.2\n\n3.2 sürümüyle raporlar hızlandı.\n"))
+
+
 class Register(unittest.TestCase):
     METIN = "Söz konusu sözleşme incelenmiştir. Bu bağlamda ek süre verilmiştir."
 
