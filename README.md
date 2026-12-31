@@ -1,4 +1,21 @@
-# ![turkish-humanizer](.github/assets/readme.png)
+<!-- https://www.asciiart.eu/text-to-ascii-art (Slant, Vertical Layout = Wide) -->
+<img align="left" src="assets/logo.png" width="24%" alt="turkish-humanizer">
+
+```text
+   __             __   _      __
+  / /___  _______/ /__(_)____/ /_
+ / __/ / / / ___/ //_/ / ___/ __ \______
+/ /_/ /_/ / /  / ,< / (__  ) / / /_____/
+\__/\__,_/_/  /_/|_/_/____/_/ /_/
+
+    __                                _
+   / /_  __  ______ ___  ____ _____  (_)___  ___  _____
+  / __ \/ / / / __ `__ \/ __ `/ __ \/ /_  / / _ \/ ___/
+ / / / / /_/ / / / / / / /_/ / / / / / / /_/  __/ /
+/_/ /_/\__,_/_/ /_/ /_/\__,_/_/ /_/_/ /___/\___/_/
+```
+
+<br clear="left">
 
 Türkçe metinleri doğallaştırırken anlamı ve yazarın sesini korur. [Codex](#codex), [ChatGPT](#chatgpt), Claude ve [Agent Skills](https://agentskills.io) destekleyen diğer araçlarda kullanabilirsiniz.
 
