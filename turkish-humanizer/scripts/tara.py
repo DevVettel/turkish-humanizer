@@ -21,6 +21,7 @@ import re
 import statistics
 import sys
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 REGISTERLAR = ("gundelik", "is", "akademik")
@@ -52,9 +53,10 @@ def kodsuz(metin):
     return metin
 
 
-BASLIK = re.compile(r"^\s{0,3}#{1,6}\s.*$", re.M)
-TABLO = re.compile(r"^\s*\|.*$", re.M)
-ISARET = re.compile(r"^\s*(?:>\s?)*(?:[-*+•]\s+|\d+[.)]\s+)?", re.M)
+# "\s" satır sonunu da kapsar. Satır başı desenleri boş satırı yutmasın diye "[^\S\n]" kullanılır.
+BASLIK = re.compile(r"^[^\S\n]{0,3}#{1,6}[^\S\n].*$", re.M)
+TABLO = re.compile(r"^[^\S\n]*\|.*$", re.M)
+ISARET = re.compile(r"^[^\S\n]*(?:>[^\S\n]?)*(?:[-*+•][^\S\n]+|\d+[.)][^\S\n]+)?", re.M)
 VURGU = re.compile(r"\*\*|__|(?<!\w)[*_](?=\w)|(?<=\w)[*_](?!\w)")
 
 
@@ -102,7 +104,14 @@ SOZLUK_KURALLARI = [
      r"\btaraf[ıi]m[ıi]zca\b|\btaraf[ıi]m[ıi]zdan\b|\b(?:ekibimiz|şirketimiz|firmamız|kurumumuz) tarafından\b", True),
     ("YAPI-06", "\"Sadece X değil, aynı zamanda Y\" kalıbı",
      r"\b(?:sadece|yalnızca|yalnız)\b[^.!?\n]{1,80}?\bdeğil,?\s+(?:aynı zamanda|ayrıca)\b"
-     r"|\bolmakla kalm[ıa]\w*|\bolmanın (?:çok )?ötesinde\b", False),
+     r"|\bolmakla kalm[ıa]\w*|\bolmanın (?:çok )?ötesinde\b"
+     # "Bu sadece bir uygulama değil, bir yaşam biçimi." / "Bu bir ürün değil, bir devrim."
+     r"|\b(?:sadece|yalnızca|yalnız)\b[^.!?\n]{1,80}?\bdeğil,"
+     r"|\bbu bir [^.,!?\n]{1,40} değil,\s+bir\b"
+     # İki cümleye bölünmüş hâli: "Mesele hız değil. Mesele güven."
+     r"|\b(?:sadece|yalnızca|yalnız)\b[^.!?\n]{1,80}?\bdeğil[.;]\s+(?:bu bir|bu,? aynı zamanda|aynı zamanda)\b"
+     r"|\b(?P<konu>mesele|konu|sorun|amaç|amacımız|hedef|hedefimiz|fark|iş) [^.!?\n]{1,60}? değil[.;,]\s+"
+     r"(?P=konu)(?:\s+[^\s.!?]+){1,3}[.!]", False),
     ("YAPI-07", "Kendi sorup kendi cevaplama",
      r"(?:^|(?<=[.!?…]\s))peki[, ][^.!?\n]{0,90}\?|\bsonuç mu\?|\bcevap mı\?|\bişin sırrı mı\?", False),
     ("YAPI-08", "Özet cümlesiyle kapanış",
@@ -146,11 +155,12 @@ SOZLUK_KURALLARI = [
      r"\bgünün sonunda\b|\bderinlemesine (?:dal|in)\w*|\boyunun kurallarını değiştir\w*|\bmasaya getir\w*"
      r"|\baynı sayfada ol\w*|\bkutunun dışında\b|\bkazan-kazan\b|\bbuzdağının görünen\b|\bbüyük resm\w+", False),
     ("CEV-02", "\"-e sahip olmak\" fazlalığı",
-     r"\b\w+[ae] sahip(?:tir| olup| olan| olmak| olduğu\w*)?\b", False),
+     r"\b\w+[ae] sahip(?:tir| olup| olan| olmak| olduğu\w*)?\b(?! çık)", False),
     ("CEV-05", "\"bir şekilde\" zarfları",
      r"\b\w+ bir (?:şekilde|biçimde)\b", False),
     ("NOK-01", "Cümle içinde uzun çizgi (—)", r"(?<=\S)[^\S\n]*—", False),
-    ("NOK-02", "\"ve\"den önce virgül", r",\s+(?:ve|veya|ya da|yahut)\b", False),
+    # En çok üç boşluk: örtülmüş satır içi kod ("`a`, `b` ve `c`") virgülü "ve"ye yaklaştırmasın.
+    ("NOK-02", "\"ve\"den önce virgül", r",\s{1,3}(?:ve|veya|ya da|yahut)\b", False),
     ("NOK-03", "İngilizce sayı ve yüzde biçimi", r"\b\d+(?:[.,]\d+)?\s?%(?!\w)", False),
     ("DOL-01", "Açılış dolguları",
      r"\bharika bir soru\b|\bçok güzel bir soru\b|\bbu e-posta sizi iyi bul\w*"
@@ -168,8 +178,20 @@ SOZLUK_KURALLARI = [
      r"\başağıdaki tablo\w* [^.!?\n]{0,60}?(?:karşılaştırmaktadır|göstermektedir|özetlemektedir|sunmaktadır)"
      r"|\bbu bölüm(?:de)? [^.!?\n]{0,60}?(?:ele alınmaktadır|düzenlenmiştir|karşılaştırılmaktadır)"
      r"|\bderlenmiş olup\b|\bdoğrulanamayan bilgiler işaretlenmiştir\b", True),
-    ("YAZ-01", "Bağlaç de/da", r"\b(?:bende|sende|bizde|sizde) (?:gel|gid|bil|iste|düşün|katıl|yap)\w*", False),
+    # Yalnızca birinci ve ikinci kişi çekimi: "bizde gelir vergisi", "bende bilgi yok" olağandır.
+    ("YAZ-01", "Bağlaç de/da",
+     r"\b(?:bende|sende|bizde|sizde) (?:gel|gid|git|bil|ist|iste|düşün|katıl|yap)"
+     r"(?:[ıiuü]yor(?:um|uz|sun|sunuz)|[dt][ıiuü](?:m|k|n|n[ıiuü]z)"
+     r"|[ae]c[ae](?:ğ[ıi]m|ğ[ıi]z|ks[ıi]n|ks[ıi]n[ıi]z)|[ıiuüae]?r(?:[ıiuü]m|[ıiuü]z|s[ıiuü]n|s[ıiuü]n[ıiuü]z))\b", False),
     ("YAZ-02", "ki", r"\bdemekki\b|\bhalbuki\b|\b(?:yarın|bugün|dün|masada|evde|burada|orada) ki\b", False),
+    ("YAZ-03", "Soru eki mi",
+     r"\b\w+(?:[ıiuü]yor|[ae]c[ae]k|m[ıiuü]ş|m[ae]z|[aeıiuü]r)m[ıiuü](?:s[ıiuü]n(?:[ıiuü]z)?|y[ıiuü][mz])\b"
+     r"|\b\w+(?:[ıiuü]yor|[ae]c[ae]k)m[ıiuü]\b|\b(?:var|değil)m[ıi]\b|\byokmu\b"
+     r"|\b(?:doğru|öyle|böyle|hazır|mümkün|olur)m[ıiuü](?=\s*\?)", False),
+    ("YAZ-04", "Kesme işareti",
+     r"\b(?:türkiye|ankara|bursa|antalya|adana|konya|avrupa|almanya|fransa|ingiltere|amerika)"
+     r"(?:y[ae]|y[ıi]|n[ıi]n|d[ae](?:n|ki)?)\b"
+     r"|\b(?:istanbul|izmir)(?:[aeıiu]|[ıiu]n|d[ae](?:n|ki)?)\b", False),
     ("YAZ-06", "Sık yazım hataları",
      r"\bbirşey\w*|\bherşey\w*|\bhiç bir\b|\bbir çok\b|\bbir kaç\b|\bpekçok\b|\byada\b|\byanlız\w*|\bherkez\b", False),
     ("YAPI-12", "Aynı ekle biten yüklemler",
@@ -264,7 +286,10 @@ def beklenen_ek(okunus, ek):
     unluyle = okunus[-1] in UNLULER
     D = "t" if okunus[-1] in SERT_UNSUZLER else "d"
     ilk, ikinci = ek[0], ek[1:2]
-    if ilk in "dt" and ikinci and ikinci in "ae":            # -DA, -DAn, -DAki
+    sira = re.match(r"[ıiuü]?nc[ıiuü]", ek)
+    if sira:                                                  # -(I)ncI: 5'inci, 6'ncı
+        uzunluk, dogru = sira.end(), ("" if unluyle else I) + "nc" + I
+    elif ilk in "dt" and ikinci and ikinci in "ae":          # -DA, -DAn, -DAki
         uzunluk, dogru = 2, D + A
     elif ilk in "dt" and ikinci and ikinci in "ıiuü":        # -DIr, -DI
         uzunluk, dogru = 2, D + I
@@ -348,13 +373,15 @@ BASLIK_BAGLACI = re.compile(r"(?<=\s)(Ve|Veya|Yahut|İle|Ya|Da|De|Ki|Mı|Mi|Mu|M
 
 # Satır başına bakan, ham metin (biçim işaretleri duruyorken) üzerinde çalışan kurallar.
 BICIM_KURALLARI = [
-    ("BIC-02", "Kalın etiketli madde", r"^\s*(?:[-*+•]|\d+[.)])\s+\*\*[^*\n]{1,40}:\*\*|^\s*(?:[-*+•]|\d+[.)])\s+\*\*[^*\n]{1,40}\*\*:"),
+    ("BIC-02", "Kalın etiketli madde", r"^[^\S\n]*(?:[-*+•]|\d+[.)])\s+\*\*[^*\n]{1,40}(?::\*\*|\*\*:)"),
 ]
 
 # Cümle sonundaki ayraçlı not ("... göstermektedir (p<0,05).") yüklemi gizlemesin.
 MEKTEDIR = re.compile(r"m[ae]kt[ae](?:d[ıi]r(?:l[ae]r)?|y[ıi]z|y[ıi]m|s[ıi]n[ıi]z)(?:\s*\([^()]*\))?[\"”’)]*[.!?…]*$")
 BU_ACILISI = re.compile(r"^bu (?:durum\w*|da|sayede|noktada|nedenle|yüzden)\b")
 UCLU = re.compile(r"\b[^\W\d_]+, [^\W\d_]+ ve [^\W\d_]+\b")
+# İki yanı küçük harfli sözcükse ara söz çizgisidir. "10 – 12" ve "Ankara – İstanbul" aralık bildirir.
+YARIM_CIZGI = re.compile(r"(?<=[a-zçğıöşüâîû,)]) – (?=[a-zçğıöşüâîû])")
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⬆✅]")
 TEKEL = {"ve": 3, "ama": 2, "çünkü": 2}
 LISTE_SATIRI = re.compile(r"^\s*(?:[-*+•]|\d+[.)])\s+", re.M)
@@ -438,7 +465,7 @@ def tara(metin, register="gundelik"):
             # Akademik ve resmî metinde ek olağandır, iz olan yığılmadır.
             yigilma = len(ekli) >= 3 and len(ekli) / len(cumle_listesi) >= 0.5
             rapor.ekle("YAPI-03", "-mektedir/-maktadır yığılması", satir,
-                       f"{len(cumle_listesi)} cümleden {len(ekli)}'i bu ekle bitiyor",
+                       f"{len(cumle_listesi)} cümleden {len(ekli)} tanesi bu ekle bitiyor",
                        olagan=resmi and not yigilma)
 
         bu_ile = [c for c in cumle_listesi if BU_ACILISI.match(kucult(c))]
@@ -461,6 +488,9 @@ def tara(metin, register="gundelik"):
         if en_uzun >= 3:
             rapor.ekle("YAPI-12", "Aynı ekle biten yüklemler", satir,
                        f"{en_uzun} cümle art arda \"{sinif}\" ile bitiyor", olagan=resmi and en_uzun < 4)
+
+    for e in YARIM_CIZGI.finditer(duz):
+        rapor.ekle("NOK-01", "Cümle içinde uzun çizgi (—)", _satir(duz, e.start()), _kesit(duz, e.start(), e.end()))
 
     for e in SURUM_SIRASI.finditer(kucult(duz)):
         rapor.ekle("CEV-07", "Arayüz ve pazarlama çevirisi", _satir(duz, e.start()),
@@ -525,7 +555,7 @@ def tara(metin, register="gundelik"):
     r = ritim(temiz)
     if r["cumle"] >= 5 and (r["orta_bant"] >= 0.7 or r["degisim"] < 0.3):
         rapor.ekle("YAPI-01", "Tekdüze dizilim ve eşit cümle uzunluğu", 1,
-                   f"{r['cumle']} cümlenin %{round(r['orta_bant'] * 100)}'i 14-22 sözcük arasında, "
+                   f"{r['cumle']} cümle, 14-22 sözcük arasında kalanların oranı %{round(r['orta_bant'] * 100)}, "
                    f"değişim katsayısı {str(r['degisim']).replace('.', ',')}")
     return {"register": register, "ritim": r, "bulgular": rapor.liste()}
 
@@ -533,39 +563,195 @@ def tara(metin, register="gundelik"):
 # ---------------------------------------------------------------- kaynakla karşılaştırma
 
 SAYI = re.compile(r"\d+(?:[.,:]\d+)*")
-OZEL_AD = re.compile(r"(?<![.!?…:]\s)(?<!^)(?<!\n)\b[A-ZÇĞİÖŞÜ][\w.-]*[^\W_]")
+OLCEKLER = {"bin": 10**3, "milyon": 10**6, "milyar": 10**9, "trilyon": 10**12}
+SAYI_SOZCUKLERI = {
+    "bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9,
+    "on": 10, "yirmi": 20, "otuz": 30, "kırk": 40, "elli": 50, "altmış": 60, "yetmiş": 70, "seksen": 80,
+    "doksan": 90, "yüz": 100, **OLCEKLER,
+}
+# Tek başına başka anlama da gelir (belgisiz "bir", "su altı", "yemek yedi", "asık yüz").
+# Karşı metinde eşi varsa eşleşir, yoksa fark olarak bildirilmez.
+BELIRSIZ_SAYILAR = {"bir", "altı", "yedi", "on", "yüz", "bin"}
+_SIRA = {"birinci": 1, "ikinci": 2, "üçüncü": 3, "dördüncü": 4, "beşinci": 5, "altıncı": 6, "yedinci": 7,
+         "sekizinci": 8, "dokuzuncu": 9, "onuncu": 10, "yirminci": 20, "otuzuncu": 30, "kırkıncı": 40,
+         "ellinci": 50, "altmışıncı": 60, "yetmişinci": 70, "sekseninci": 80, "doksanıncı": 90, "yüzüncü": 100}
+_CEKIMLI = {"ikisi": 2, "üçü": 3, "dördü": 4, "beşi": 5, "altısı": 6, "yedisi": 7, "sekizi": 8, "dokuzu": 9,
+            "ikişer": 2, "üçer": 3, "dörder": 4, "beşer": 5}
+RAKAM_YA_DA_SOZCUK = re.compile(r"\d+(?:[.,:]\d+)*|[^\W\d_]+")
+OLCEK_CEKIMI = re.compile(r"(trilyon|milyar|milyon|bin)(?:[aeıiuü]|[dt][ae]n?|[ıiuü]n|l[ıiuü]k)?")
+
+
+def _okumalar(yazim):
+    """Bir rakam yazımının olası değerleri. Biçim farkı (12.5 / 12,5, 1.500 / 1500, 14:30 / 14.30)
+    ortak bir değerde buluşur, 3,5 ile 35 buluşmaz."""
+    degerler = set()
+    if yazim.isdigit():
+        return {Decimal(yazim)}
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+|\d{1,3}(?:,\d{3})+", yazim):
+        degerler.add(Decimal(re.sub(r"[.,]", "", yazim)))
+    if re.fullmatch(r"\d+[.,]\d+", yazim):
+        tam, kesir = re.split(r"[.,]", yazim)
+        # "1.500" Türkçede bin beş yüzdür. Üç haneli kesir yalnızca aynı hanelerle eşleşir.
+        degerler.add(("kesir", int(tam), kesir) if degerler else Decimal(f"{tam}.{kesir}"))
+    karma = re.fullmatch(r"(\d{1,3}(?:([.,])\d{3})+)([.,])(\d+)", yazim)
+    if karma and karma.group(2) != karma.group(3):
+        degerler.add(Decimal(re.sub(r"[.,]", "", karma.group(1)) + "." + karma.group(4)))
+    if re.fullmatch(r"\d{1,2}[.:]\d{2}", yazim):
+        degerler.add(("saat",) + tuple(int(x) for x in re.split(r"[.:]", yazim)))
+    return degerler or {("dizi",) + tuple(int(x) for x in re.split(r"[.,:]", yazim))}
+
+
+def _sozcuk_sayisi_oku(sozcukler):
+    """Listenin başındaki sayı sözcüklerini okur: (değer, kaç sözcük, belirsiz mi)."""
+    toplam, grup, sira, son = 0, 0, 0, None
+    onceki_basamak, onceki_olcek = 10**3, 10**15
+    for s in sozcukler:
+        ek_deger = _SIRA.get(s, _CEKIMLI.get(s))
+        deger = SAYI_SOZCUKLERI.get(s, ek_deger)
+        if deger is None:
+            break
+        if s in OLCEKLER:
+            if deger >= onceki_olcek or (not grup and s != "bin"):
+                break
+            toplam, grup = toplam + (grup or 1) * deger, 0
+            onceki_olcek, onceki_basamak = deger, 10**3
+        elif deger == 100:
+            if grup >= 10 or onceki_basamak <= 100:
+                break
+            grup, onceki_basamak = (grup or 1) * 100, 100
+        else:
+            basamak = 10 if deger >= 10 else 1
+            if basamak >= onceki_basamak:
+                break
+            grup, onceki_basamak = grup + deger, basamak
+        sira, son = sira + 1, s
+        if ek_deger is not None:
+            break
+    return toplam + grup, sira, sira == 1 and son in BELIRSIZ_SAYILAR
+
+
+def sayilar(metin):
+    """Metindeki sayılar: [(yazım, olası değerler, kesin mi)]. Yazıyla verilenleri de okur."""
+    # Numaralı listenin sıra numaraları bilgi değildir, liste düzyazıya çevrilince kaybolur.
+    numaralar = list(re.finditer(r"^[^\S\n]*(\d{1,2})[.)][^\S\n]+", metin, re.M))
+    liste_no = {e.start(1) for e in numaralar} if [e.group(1) for e in numaralar[:2]] == ["1", "2"] else set()
+    parcalar = list(RAKAM_YA_DA_SOZCUK.finditer(kucult(metin)))
+    sonuc, i = [], 0
+
+    def bitisik(j):
+        return j < len(parcalar) and not metin[parcalar[j - 1].end():parcalar[j].start()].strip()
+
+    while i < len(parcalar):
+        e = parcalar[i]
+        yazi = e.group(0)
+        if yazi[0].isdigit():
+            degerler, son = _okumalar(yazi), i
+            olcek = OLCEK_CEKIMI.fullmatch(parcalar[i + 1].group(0)) if bitisik(i + 1) else None
+            if olcek:  # "3,5 milyon"
+                degerler = {d * OLCEKLER[olcek.group(1)] for d in degerler if isinstance(d, Decimal)} or degerler
+                son = i + 1
+            sonuc.append((metin[e.start():parcalar[son].end()], degerler, e.start() not in liste_no))
+            i = son + 1
+            continue
+        if yazi not in SAYI_SOZCUKLERI and yazi not in _SIRA and yazi not in _CEKIMLI:
+            i += 1
+            continue
+        j = i + 1
+        while bitisik(j) and not parcalar[j].group(0)[0].isdigit():
+            j += 1
+            if j - i > 12:
+                break
+        deger, kac, belirsiz = _sozcuk_sayisi_oku([x.group(0) for x in parcalar[i:j]])
+        if not kac:
+            i += 1
+            continue
+        deger = Decimal(deger)
+        if bitisik(i + kac) and parcalar[i + kac].group(0) == "buçuk":  # "üç buçuk", "iki buçuk milyon"
+            deger, kac, belirsiz = deger + Decimal("0.5"), kac + 1, False
+            if bitisik(i + kac) and parcalar[i + kac].group(0) in OLCEKLER:
+                deger, kac = deger * OLCEKLER[parcalar[i + kac].group(0)], kac + 1
+        sonuc.append((metin[e.start():parcalar[i + kac - 1].end()], {deger}, not belirsiz))
+        i += kac
+    return sonuc
+
+
+def _sayi_farki(kaynak, yeni):
+    """Sayıları adetleriyle eşleştirir: (eksik, yeni, azalan)."""
+    k, y = sayilar(kaynak), sayilar(yeni)
+    kalan_k, bos = [], list(y)
+    # Önce kesin olanlar eşleşir, belirsiz sözcükler onların eşini almasın.
+    for sayi in sorted(k, key=lambda s: not s[2]):
+        es = next((b for b in sorted(bos, key=lambda b: not b[2]) if b[1] & sayi[1]), None)
+        if es:
+            bos.remove(es)
+        elif sayi[2]:
+            kalan_k.append(sayi)
+
+    def gecer(sayi, liste):
+        return any(sayi[1] & b[1] for b in liste)
+
+    def yazimlar(liste):
+        return sorted({s[0] for s in liste})
+
+    return (yazimlar(s for s in kalan_k if not gecer(s, y)),
+            yazimlar(s for s in bos if s[2] and not gecer(s, k)),
+            yazimlar(s for s in kalan_k if gecer(s, y)))
+
+
+OZEL_AD = re.compile(r"(?<![.!?…:]\s)(?<![\"“(])(?<!^)(?<!\n)\b[A-ZÇĞİÖŞÜ][\w.-]*[^\W_]")
+# Cümle başındaki sözcük ancak kesme almışsa ya da içinde ikinci bir büyük harf varsa ad sayılır.
+BASTAKI_AD = re.compile(r"\b[A-ZÇĞİÖŞÜ][\w.-]*[^\W_](?=['’][^\W\d_])|\b[A-ZÇĞİÖŞÜ][a-zçğıöşü]*[A-ZÇĞİÖŞÜ]\w*")
 TEMKIN = re.compile(
     r"\w+[ae]bil(?:ir|iyor|ecek|mekte|diği|eceği)\w*|\bmuhtemelen\b|\bgaliba\b|\bsanırım\b|\bbelki\b"
     r"|\bgörünüyor\b|\bgörünmektedir\b|\bişaret et\w*|\böne sür\w*|\bbazı\b|\bkimi\b|\bçoğu zaman\b"
     r"|\bgenellikle\b|\byaklaşık\b|\bolası\b"
 )
+ATIF = re.compile(
+    r"\b(?:uzman|araştırma|bilim insan|yetkili|rapor|anket|çalışma)\w*\b[^.!?\n]{0,60}?"
+    r"\b(?:göre\b|göster|söyl|belirt|vurgula|hemfikir|ortaya koy|öne sür|uyarıyor|savun|bildir|açıkla)"
+    r"|['’][^\W\d_]{1,4} göre\b"
+)
+ALINTI = re.compile(r"[\"“”]([^\"“”\n]{2,}?)[\"“”]")
 
 
-def _sayilar(metin):
-    # Biçim farkı (25% / %25, 3.5 / 3,5, 14:30 / 14.30) değer farkı sayılmaz.
-    return Counter(re.sub(r"[.,:]", "", s) for s in SAYI.findall(metin))
+def _bosluksuz(metin):
+    return re.sub(r"\s+", " ", metin).strip()
+
+
+def _adlar(metin):
+    return list(dict.fromkeys(OZEL_AD.findall(metin) + BASTAKI_AD.findall(metin)))
+
+
+def _bulunmayan_adlar(adlar, metin):
+    # Ek ve kesme değişebilir ("Üniversitesi'ne" → "Üniversitesine"): köke bakılır.
+    kucuk = re.sub(r"['’]", "", kucult(metin))
+    return [ad for ad in adlar if kucult(ad if len(ad) < 6 else ad[:-2]) not in kucuk]
 
 
 def karsilastir(kaynak, yeni):
-    """Yeniden yazılmış metinde kaynaktaki sayı, adres, özel ad ve temkinleri arar."""
-    k_sayi, y_sayi = _sayilar(kodsuz(kaynak)), _sayilar(kodsuz(yeni))
+    """Yeniden yazılmış metinde kaynaktaki sayı, ad, adres, kod, alıntı, atıf ve temkinleri arar."""
+    k_temiz, y_temiz = kodsuz(kaynak), kodsuz(yeni)
+    eksik, fazla, azalan = _sayi_farki(k_temiz, y_temiz)
+    y_duz = _bosluksuz(yeni)
+    kodlar = [e.group(0) for desen in (KOD_BLOGU, SATIR_ICI_KOD)
+              for e in desen.finditer(kaynak if desen is KOD_BLOGU else KOD_BLOGU.sub(_bosalt, kaynak))]
+    alintilar = [_bosluksuz(a).rstrip(".,!?…") for a in ALINTI.findall(k_temiz)]
     sonuc = {
-        "eksik_sayilar": sorted(set(k_sayi) - set(y_sayi)),
-        "yeni_sayilar": sorted(set(y_sayi) - set(k_sayi)),
+        "eksik_sayilar": eksik,
+        "yeni_sayilar": fazla,
+        "azalan_sayilar": azalan,
         "eksik_adresler": sorted(set(ADRES.findall(kaynak)) - set(ADRES.findall(yeni))),
+        "eksik_adlar": _bulunmayan_adlar(_adlar(duzyazi(k_temiz)), yeni),
+        "yeni_adlar": _bulunmayan_adlar(_adlar(duzyazi(y_temiz)), kaynak),
+        "eksik_kod": [k for k in dict.fromkeys(kodlar) if k not in yeni],
+        "eksik_alintilar": [a for a in dict.fromkeys(alintilar) if a and a not in y_duz],
     }
-    eksik_adlar = []
-    for ad in dict.fromkeys(OZEL_AD.findall(duzyazi(kodsuz(kaynak)))):
-        # Ek ve kesme değişebilir ("Üniversitesi'ne" → "Üniversitesine"): köke bakılır.
-        kok = ad if len(ad) < 6 else ad[:-2]
-        if kok not in yeni and kucult(kok) not in kucult(yeni):
-            eksik_adlar.append(ad)
-    sonuc["eksik_adlar"] = eksik_adlar
-    k_temkin = len(TEMKIN.findall(kucult(kaynak)))
-    y_temkin = len(TEMKIN.findall(kucult(yeni)))
-    sonuc["temkin"] = {"kaynak": k_temkin, "yeni": y_temkin}
-    sonuc["temiz"] = not (sonuc["eksik_sayilar"] or sonuc["yeni_sayilar"] or sonuc["eksik_adresler"]
-                          or eksik_adlar or y_temkin < k_temkin)
+    farkli = any(sonuc.values())
+    for anahtar, desen in (("temkin", TEMKIN), ("atif", ATIF)):
+        sayimlar = {ad: len(desen.findall(kucult(m))) for ad, m in (("kaynak", kaynak), ("yeni", yeni))}
+        sonuc[anahtar] = sayimlar
+        farkli = farkli or sayimlar["yeni"] < sayimlar["kaynak"]
+    sonuc["temiz"] = not farkli
     return sonuc
 
 
@@ -602,8 +788,12 @@ def yazdir(sonuc, karsilastirma=None, cikti=sys.stdout):
         etiketler = [
             ("eksik_sayilar", "Kaynakta olup yeni metinde olmayan sayılar"),
             ("yeni_sayilar", "Kaynakta olmayıp yeni metinde olan sayılar"),
+            ("azalan_sayilar", "Yeni metinde daha az geçen sayılar"),
             ("eksik_adresler", "Eksik URL ya da e-posta adresi"),
             ("eksik_adlar", "Yeni metinde bulunamayan özel adlar"),
+            ("yeni_adlar", "Kaynakta olmayıp yeni metinde olan özel adlar"),
+            ("eksik_kod", "Yeni metinde aynen bulunmayan kod"),
+            ("eksik_alintilar", "Yeni metinde aynen bulunmayan alıntılar"),
         ]
         for anahtar, etiket in etiketler:
             if k[anahtar]:
@@ -612,9 +802,12 @@ def yazdir(sonuc, karsilastirma=None, cikti=sys.stdout):
         if t["yeni"] < t["kaynak"]:
             p(f"    ! Temkin bildiren ifade azalmış ({t['kaynak']} → {t['yeni']}). "
               "\"-ebilir\", \"bazı\", \"muhtemelen\" gibi sözlerin korunduğunu denetleyin.")
+        if k["atif"]["yeni"] < k["atif"]["kaynak"]:
+            p(f"    ! Atıf azalmış ({k['atif']['kaynak']} → {k['atif']['yeni']}). "
+              "\"Uzmanlara göre\", \"rapor ... gösteriyor\" gibi sözlerin korunduğunu denetleyin.")
         if k["temiz"]:
-            p("    Sayılar, adresler, özel adlar ve temkin ifadeleri yerinde görünüyor.")
-        p("    (Bu denetim sözcük düzeyindedir. Anlamı okuyarak da karşılaştırın.)")
+            p("    Sayılar, adresler, özel adlar, kod, alıntılar, atıflar ve temkin ifadeleri yerinde görünüyor.")
+        p("    (Bu denetim sözcük düzeyindedir. Olumsuzluğu ve yer değiştiren sayıları görmez, anlamı okuyarak karşılaştırın.)")
 
 
 def _oku(yol):
@@ -627,7 +820,7 @@ def main(argv=None):
     ap.add_argument("--register", choices=REGISTERLAR, default="gundelik",
                     help="gundelik: blog/sosyal, is: e-posta/ürün metni, akademik: akademik/resmî (varsayılan: gundelik)")
     ap.add_argument("--kaynak", metavar="DOSYA",
-                    help="yeniden yazımın kaynağı: sayı, adres, özel ad ve temkin ifadeleri karşılaştırılır")
+                    help="yeniden yazımın kaynağı: sayı, ad, adres, kod, alıntı, atıf ve temkin ifadeleri karşılaştırılır")
     ap.add_argument("--json", action="store_true", help="JSON çıktısı")
     a = ap.parse_args(argv)
     try:

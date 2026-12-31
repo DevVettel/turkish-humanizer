@@ -2,6 +2,35 @@
 
 En yeni sürüm en üstte. Eski notlar, o sürümde geçerli olan örüntü kimliklerini kullanır.
 
+## 1.3.0 (2026-12-31)
+
+- Codex artık depoyu açınca skill'i `.agents/skills/` altındaki bağlantıdan buluyor.
+- ChatGPT ve Codex için `dist/turkish-humanizer-openai.zip` eklentisi eklendi. Tek dosya sürümünde dört başvuru dosyası ve altı örnek var.
+- Skill yerel dosya, sohbet eki ve salt okunur dosya için ayrı çıktı yolları kullanıyor. Yalnızca denetim istendiğinde dosyaya yazmıyor. Tarayıcıya erişemediğinde metni kaynakla kendisi karşılaştırıyor.
+- Kısa talimat artık yalnızca denetim isteklerini ve teknik belgelerde korunacak alanları da kapsıyor.
+
+## 1.2.1 (2026-12-24)
+
+**Tarayıcı: kaynakla karşılaştırma (`--kaynak`)**
+
+- Sayılar artık değerleriyle ve adetleriyle karşılaştırılıyor. "3,5 milyon"un "35 milyon"a dönüşmesi ve iki kez geçen bir sayının birinin düşmesi yakalanıyor. Raporda sayılar metindeki yazımıyla görünüyor.
+- Yazıyla verilen sayılar okunuyor: "üç" ile "3", "3 milyon" ile "3.000.000" eşleşiyor. "altı", "yedi", "yüz" gibi çok anlamlı sözcükler tek başına fark sayılmıyor.
+- Yeni denetimler: metne sonradan giren özel adlar, değişen kod ve alıntılar, azalan atıflar.
+- JSON çıktısına `azalan_sayilar`, `yeni_adlar`, `eksik_kod`, `eksik_alintilar` ve `atif` alanları eklendi.
+
+**Tarayıcı: kurallar**
+
+- Boş satırlar korunuyor. Önceden bütün paragraflar tek paragraf sayılıyordu. Bu yüzden YAPI-02, YAPI-03, YAPI-12, SOZ-05 ve CEV-03 uzun metinlerde yanlış alarm veriyor, satır numaraları kayıyordu.
+- YAPI-06: "Sadece X değil, Y", "Bu bir X değil, bir Y" ve iki cümleye bölünmüş "Mesele X değil. Mesele Y." biçimleri.
+- CEV-06: Sıra sayısı eki için doğru öneri ("6'ıncı → 6'ncı").
+- NOK-01: Uzun çizgi yerine kullanılan " – ". Aralık bildiren kullanım hariç.
+- Yeni kurallar: YAZ-03 bitişik soru eki, YAZ-04 sık geçen yer adlarında eksik kesme.
+- Yanlış alarm düzeltmeleri: YAZ-01 "bizde gelir vergisi", "bende bilgi yok", CEV-02 "sahip çıkmak", NOK-02 "`a`, `b` ve `c`".
+
+**Katalog (`references/ai-oruntuleri.md`)**
+
+- NOK-01 " – " kullanımını, YAZ-04 eksik kesmeyi de kapsıyor.
+
 ## 1.2.0 (2026-11-29)
 
 **Skill (`SKILL.md`)**

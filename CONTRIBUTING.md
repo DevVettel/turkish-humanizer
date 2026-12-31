@@ -73,13 +73,13 @@ Bir maddenin yanlış olduğunu bulursanız düzeltin ve PR açıklamasında kay
 
 ## dist/ klasörü
 
-`dist/` altındaki zip ve tek dosya sürümü skill dosyalarından üretilir. Skill'de bir şey değiştirdiyseniz PR'dan önce şunu çalıştırın:
+`dist/` altındaki iki ZIP paketi ve tek dosya sürümü aynı skill dosyalarından üretilir. Skill'de bir şey değiştirdiyseniz PR'dan önce şunu çalıştırın:
 
 ```bash
 python3 scripts/tek-dosya-olustur.py
 ```
 
-`dist/kisa-talimat.txt` elle yazılır. SKILL.md'deki temel kuralları değiştirdiyseniz bu metni de güncelleyin (ChatGPT'nin talimat sınırı nedeniyle en çok 1.500 karakter).
+`dist/kisa-talimat.txt` elle yazılır. SKILL.md'deki temel kuralları değiştirdiyseniz bu metni ve README.md içindeki kopyasını da güncelleyin. Metin en çok 1.500 karakter olmalı.
 
 ## Pull request kontrol listesi
 

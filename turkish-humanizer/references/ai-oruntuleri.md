@@ -422,7 +422,7 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 <a id="nok-01"></a>
 ### NOK-01 · Cümle içinde uzun çizgi (—)
 
-- **Belirti:** Cümle içinde ara söz, açıklama ya da ani dönüş için "—" kullanılıyor.
+- **Belirti:** Cümle içinde ara söz, açıklama ya da ani dönüş için "—" ya da onun yerine " – " kullanılıyor.
 - **Neden yapay:** TDK'ya göre uzun çizgi yalnızca satır başındaki konuşmaları gösterir. Cümle içindeki kullanım İngilizce tipografiden gelir ve yapay zeka metinlerinin en kolay fark edilen izidir.
 - **Ne yapmalı:** Ara söz için virgül, -kısa çizgi- ya da ayraç. Açıklama için iki nokta. Ani dönüş için nokta ve yeni cümle. Bkz. `noktalama.md` §1.
 - **Dokunma:** Satır başındaki diyalog çizgisi. Kullanıcının açıkça korumak istediği tipografi.
@@ -617,9 +617,9 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 <a id="yaz-04"></a>
 ### YAZ-04 · Kesme işareti
 
-- **Belirti:** Kurum adlarına kesme ("Türk Dil Kurumu'na"), yapım ekine kesme ("Türkiye'li"), kısaltmaya yanlış ünlü ("TDK'ya").
+- **Belirti:** Kurum adlarına kesme ("Türk Dil Kurumu'na"), yapım ekine kesme ("Türkiye'li"), özel ada gelen çekim ekinde eksik kesme ("Türkiyede"), kısaltmaya yanlış ünlü ("TDK'ya").
 - **Neden yapay:** Kurum adına kesme koymak hem insanların hem modellerin sık yaptığı bir hatadır. Kısaltmaya gelen yanlış ek ise CEV-06'daki okunuş sorununun bir türüdür.
-- **Ne yapmalı:** Kurum adlarında kesmeyi kaldırın, yapım ekinde ayırmayın, kısaltmaya gelen eki okunuşa uydurun. Bkz. `noktalama.md` §5.
+- **Ne yapmalı:** Kurum adlarında kesmeyi kaldırın, yapım ekinde ayırmayın, öteki özel adlarda çekim ekini kesmeyle ayırın ("Türkiye'de"), kısaltmaya gelen eki okunuşa uydurun. Bkz. `noktalama.md` §5.
 - **Dokunma:** Kullanıcının marka adı yazımı (marka kendi adını kesmeyle yazıyorsa). [Tartışmalı, bkz. CONTRIBUTING.]
 - **Güç:** kural
 - **Önce:** *Başvurular Ankara Üniversitesi'ne yapılacak, sonuçlar TDK'ya bildirilecek.*

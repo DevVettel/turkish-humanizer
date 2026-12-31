@@ -1,14 +1,22 @@
 ---
 name: turkish-humanizer
-description: Türkçe metinleri yapay zeka izlerinden arındırıp doğal bir insan yazısına dönüştürür. Anlamı, sayıları, terimleri ve özel isimleri olduğu gibi korur. Kullanıcı "insanlaştır", "doğallaştır", "Türkçeleştir", "yapay zeka gibi durmasın", "robot gibi olmuş", "AI kokuyor", "humanize" dediğinde ya da bir Türkçe metnin (blog, e-posta, akademik paragraf, ürün açıklaması, LinkedIn gönderisi, rapor, README, PR açıklaması) üslubunu düzeltmek, ChatGPT/Claude çıktısı gibi durmaktan çıkarmak istediğinde bu skill'i mutlaka kullan. "Yeniden yaz", "elden geçir", "redakte et" isteklerinde, bir dosyadaki Türkçe metni düzeltme isteklerinde ve "yapay zeka gibi mi duruyor", "nerelerinde iz var", "denetle" gibi yalnızca inceleme isteyen durumlarda da kullan. Use for any request to humanize or de-AI Turkish text.
+description: Türkçe metinleri yapay zeka izlerinden arındırıp doğal bir insan yazısına dönüştürür. Türkçe metin, mesaj, belge ya da dosya için "insanlaştır", "doğallaştır", "Türkçeleştir", "AI kokuyor", "yeniden yaz", "redakte et" veya "yalnızca üslubu denetle" gibi isteklerde kullan. Kod incelemesi ve teknik doğruluk denetimi için kullanma. Use for rewriting or auditing Turkish prose, including Markdown files.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Turkish Humanizer
 
 Türkçede yapay zeka izi sözcüklerden çok **yapıda** görülür: tekdüze dizilim, eşit cümle uzunlukları, "ve/ama/çünkü" tekeli, "-mektedir" yığılması, çeviri kokan kalıplar ve İngilizce noktalama. Bu skill'in işi, bir Türkçe metni bu izlerden arındırırken **söylediği hiçbir şeyi değiştirmemektir.**
+
+## Girdiyi ve görevi belirle
+
+Kullanıcının işaret ettiği metni, dosyayı ya da sohbet ekini oku. Hangi metin üzerinde çalışacağın belirsizse sor. Kaynağa erişemiyorsan kullanıcıdan metni yapıştırmasını ya da dosyayı yüklemesini iste. Kılavuzu ve örneklerini kaynak metin sanma.
+
+Yalnızca denetim istendiyse ilk iki adımı uygula ve denetim raporu ver. Dosyayı değiştirme. Diğer durumlarda aşağıdaki adımları izle.
+
+`references/`, `examples/` ve `scripts/` yollarını bu skill'in klasörüne göre çöz. Tek dosya sürümünde kaynakları ve örnekleri aynı adlı eklerde bul. Bir kaynağa ulaşamazsan elindeki kurallarla çalış. Doğrulayamadığın örüntü kimliğini yazma.
 
 ## Yapay zeka metni neden böyle görünür?
 
@@ -102,13 +110,17 @@ Teslim etmeden önce son metni korunacaklar listesiyle karşılaştır:
 
 Bir şüphe varsa kaynaktaki hâline dön. Anlamca güvenli ama biraz daha az akıcı bir metin, akıcı ama yanlış bir metinden her zaman iyidir.
 
-Kod çalıştırabiliyorsan ve metin uzunsa bu skill'in klasöründeki `scripts/tara.py` ikinci bir göz olur (yalnızca Python 3 standart kitaplığı): `python3 scripts/tara.py yeni.md --kaynak eski.md --register is` komutu yeni metinde kalan sayılabilir örüntüleri listeler, kaynaktaki sayıların, adreslerin, özel adların ve temkin ifadelerinin yerinde olup olmadığını da denetler. Rakama ve kısaltmaya gelen eklerin okunuşa uyumunu da sayar. Script yalnızca sözcük düzeyinde bakar. Çıktısı bir aday listesidir, senin okumanın yerini tutmaz ve bulduğu her şeyi düzeltmek zorunda değilsin.
+Uzun metinlerde Python 3 ve bu skill'in `scripts/tara.py` dosyası varsa karşılaştırmayı tarayıcıyla da yapabilirsin. Örneğin iş yazışmasında skill klasöründen `python3 scripts/tara.py yeni.md --kaynak eski.md --register is` komutunu çalıştır. Dosya yollarını girdiye göre uyarla. Tarayıcı sayı, adres, özel ad, kod, alıntı, atıf ve temkin ifadelerindeki değişiklikleri işaretler. Değişen olumsuzluğu ve yer değiştiren sayıları göremez. Bulguları bağlam içinde değerlendir. Tarayıcı yoksa yukarıdaki karşılaştırmayı kendin yap.
 
 ## Çıktı
 
 **Yapıştırılan metin (varsayılan).** Yalnızca son metni ver: önsöz yok, "İşte düzeltilmiş metin:" yok, kapanış yok. Taslak ve ara notlar senin içindir. Kaynak metnin biçimini (paragraf bölümleri, gerçek listeler, imza bloğu) koru.
 
-**Dosya modu.** Kullanıcı bir dosya adı verdiğinde dosyanın güncel hâlini diskten baştan sona oku, bu oturumda kendin yazmış olsan bile. Uzun dosyayı parça parça oku ve her bölümü kapsadığından emin ol. Bütün adımları uygula, dosyaya yalnızca son metni yaz. Yalnızca düzyazıyı değiştir: kod blokları, satır içi kod, komutlar, dosya yolları, YAML üst bilgisi, tablolardaki veriler ve bağlantı hedefleri aynen kalır. Ardından kaç bölümü elden geçirdiğini söyle, kapsayamadığın bölüm varsa adını ver.
+**Dosya ve sohbet eki.** Kaynağın güncel hâlini baştan sona oku. Yalnızca düzyazıyı değiştir. Kod blokları, satır içi kod, komutlar, dosya yolları, YAML üst bilgisi, tablolardaki veriler ve bağlantı hedefleri aynen kalır.
+
+- Kullanıcı bir yerel dosyayı düzenlemeni istediyse ve yazma erişimin varsa son metni dosyaya yaz. Kaç bölümü elden geçirdiğini söyle.
+- Sohbete yüklenen eki ya da salt okunur dosyayı düzenlediğinde son metni yanıtta ver. Kullanıcı dosya isterse ve dosya oluşturabiliyorsan düzenlenmiş bir kopya sun. Kaydetmediğin bir dosyayı değiştirdiğini söyleme.
+- Metnin tamamını okuyamadıysan eksik bölümleri belirt. Asıl dosyanın üzerine kısmi sonuç yazma.
 
 **Gömülü kullanım.** Bu skill başka bir işin parçası olarak çalışıyorsa (bir PR açıklaması, commit mesajı, belge ya da e-posta yazarken) yalnızca son metni kullan, ayrı bir rapor verme.
 
@@ -149,7 +161,7 @@ Bu registerda olağan, dokunmazdım
 - "Dokunma" satırına göre olağan saydığın kullanımları ayrı listele. Kullanıcı neye dokunulmayacağını da görmek ister.
 - Metni kimin yazdığı hakkında hüküm verme. "Bu metni yapay zeka yazmış" ya da "%80 yapay zeka" gibi bir sonuca bu yöntemle varılamaz. Söyleyebileceğin, metinde hangi örüntülerin bulunduğudur. İnsanlar da bu kalıplarla yazar.
 - Metin temizse bunu söyle, bulgu üretmek için zorlama.
-- Kod çalıştırabiliyorsan `python3 scripts/tara.py metin.md` sayımları çıkarır. Raporu yine sen yazarsın: Script yapıyı ve anlamı okuyamaz.
+- Tarayıcı varsa `python3 scripts/tara.py metin.md` ile sayımları çıkarabilirsin. Yapıyı ve anlamı kendin değerlendir.
 
 ## Ne zaman dokunulmaz
 
@@ -164,7 +176,7 @@ Her örüntü bir varsayılan seçimi anlatır ve bir insan bunların her birini
 
 ## Özel durumlar
 
-- **Metin zaten doğalsa** küçük düzeltmelerle (yazım, noktalama) yetin ve bunu bir cümleyle söyle. Yapacak bir şey yokken değişiklik üretme.
+- **Metin zaten doğalsa** gerekli yazım ve noktalama düzeltmeleriyle yetin. Yapacak bir şey yokken değişiklik üretme.
 - **Metin Türkçe değilse ve kullanıcı "Türkçeleştir" diyorsa** metni Türkçeye çevir. Çeviriyi baştan bu dosyadaki ilkelere uygun yaz, kelime kelime çeviri yapma. Çeviri olduğunu belirt.
 - **Kullanıcı sıfırdan Türkçe bir metin yazmanı istiyorsa** (bir konu, taslak ya da madde listesi verip "yaz" diyorsa) aynı ilkelerle yaz: Katalogdaki örüntüleri baştan kurma, cümleyi İngilizce düşünüp çevirme. Değişmez kuralların karşılığı burada kullanıcının verdiği bilgilerdir: Vermediği sayıyı, örneği ve iddiayı sen ekleme. Eksik somut bilgiyi sor ya da köşeli ayraçla yer tutucu bırak (*[eksik: teslim tarihi]*) ve metnin altında hangi yer tutucuların doldurulacağını söyle.
 - **Metin bir yanıtsa** (e-posta cevabı, kod incelemesi yorumu, mesaj) ve konuşmanın öncesi görünüyorsa OKU-01'e bak: Cevap başa gelsin, okurun zaten bildiği arka plan kısalsın. Konuşma görünmüyorsa yalnızca sırayı değiştir, silme.

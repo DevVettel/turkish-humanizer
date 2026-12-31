@@ -155,7 +155,8 @@ for alan in ("display_name", "short_description", "default_prompt"):
 kisa = re.search(r'(?m)^\s+short_description: "(.+)"$', openai)
 if kisa and not 25 <= len(kisa.group(1)) <= 64:
     hata("agents/openai.yaml: short_description 25-64 karakter olmalı")
-if f"${SKILL_ADI}" not in openai:
+istem = re.search(r'(?m)^  default_prompt: "(.+)"$', openai)
+if not istem or f"${SKILL_ADI}" not in istem.group(1):
     hata(f"agents/openai.yaml: default_prompt skill'i ${SKILL_ADI} diye anmalı")
 
 # ---------------------------------------------------------------- katalog
@@ -230,6 +231,8 @@ if beklenen_ifade not in readme:
 # ---------------------------------------------------------------- dağıtım ve eval
 
 kisa_talimat = oku("dist/kisa-talimat.txt").strip()
+if not kisa_talimat or f"```text\n{kisa_talimat}\n```" not in readme:
+    hata("README.md içindeki kısa talimat dist/kisa-talimat.txt ile aynı olmalı")
 if len(kisa_talimat) > KISA_TALIMAT_SINIRI:
     hata(f"dist/kisa-talimat.txt {len(kisa_talimat)} karakter, sınır {KISA_TALIMAT_SINIRI}")
 

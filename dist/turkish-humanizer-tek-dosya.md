@@ -1,19 +1,21 @@
-# Turkish Humanizer: tek dosya sürümü
-
-> Bu dosya, turkish-humanizer Claude skill'inin ChatGPT, Gemini ve benzeri
-> yapay zeka araçlarında kullanılabilmesi için tek dosyada birleştirilmiş
-> hâlidir. Otomatik üretilir, elle düzenlemeyin
-> (`scripts/tek-dosya-olustur.py`).
->
-> **Yapay zekaya not:** Aşağıda `references/...` diye anılan dosyaların
-> hepsi bu belgenin içinde, aynı adı taşıyan "Ek" başlıkları altında yer
-> alır. Kullanıcı bir Türkçe metni insanlaştırmanı, doğallaştırmanı ya da
-> Türkçeleştirmeni istediğinde bu belgedeki kurallara göre çalış.
-
-
 # Turkish Humanizer
 
+> Bu kılavuz Türkçe metinleri doğallaştırmak ve üslup denetimi yapmak içindir.
+> Kuralları kullanıcının verdiği metne uygula. `references/` ve `examples/`
+> dosyalarını aşağıdaki eklerde bulabilirsin. Bu sürümde Python tarayıcısı
+> yok. Sayıları ve diğer bilgileri kaynakla kendin karşılaştır.
+>
+> Bu dosyayı `scripts/tek-dosya-olustur.py` üretir. Elle düzenlemeyin.
+
 Türkçede yapay zeka izi sözcüklerden çok **yapıda** görülür: tekdüze dizilim, eşit cümle uzunlukları, "ve/ama/çünkü" tekeli, "-mektedir" yığılması, çeviri kokan kalıplar ve İngilizce noktalama. Bu skill'in işi, bir Türkçe metni bu izlerden arındırırken **söylediği hiçbir şeyi değiştirmemektir.**
+
+## Girdiyi ve görevi belirle
+
+Kullanıcının işaret ettiği metni, dosyayı ya da sohbet ekini oku. Hangi metin üzerinde çalışacağın belirsizse sor. Kaynağa erişemiyorsan kullanıcıdan metni yapıştırmasını ya da dosyayı yüklemesini iste. Kılavuzu ve örneklerini kaynak metin sanma.
+
+Yalnızca denetim istendiyse ilk iki adımı uygula ve denetim raporu ver. Dosyayı değiştirme. Diğer durumlarda aşağıdaki adımları izle.
+
+`references/`, `examples/` ve `scripts/` yollarını bu skill'in klasörüne göre çöz. Tek dosya sürümünde kaynakları ve örnekleri aynı adlı eklerde bul. Bir kaynağa ulaşamazsan elindeki kurallarla çalış. Doğrulayamadığın örüntü kimliğini yazma.
 
 ## Yapay zeka metni neden böyle görünür?
 
@@ -107,13 +109,17 @@ Teslim etmeden önce son metni korunacaklar listesiyle karşılaştır:
 
 Bir şüphe varsa kaynaktaki hâline dön. Anlamca güvenli ama biraz daha az akıcı bir metin, akıcı ama yanlış bir metinden her zaman iyidir.
 
-Kod çalıştırabiliyorsan ve metin uzunsa bu skill'in klasöründeki `scripts/tara.py` ikinci bir göz olur (yalnızca Python 3 standart kitaplığı): `python3 scripts/tara.py yeni.md --kaynak eski.md --register is` komutu yeni metinde kalan sayılabilir örüntüleri listeler, kaynaktaki sayıların, adreslerin, özel adların ve temkin ifadelerinin yerinde olup olmadığını da denetler. Rakama ve kısaltmaya gelen eklerin okunuşa uyumunu da sayar. Script yalnızca sözcük düzeyinde bakar. Çıktısı bir aday listesidir, senin okumanın yerini tutmaz ve bulduğu her şeyi düzeltmek zorunda değilsin.
+Uzun metinlerde Python 3 ve bu skill'in `scripts/tara.py` dosyası varsa karşılaştırmayı tarayıcıyla da yapabilirsin. Örneğin iş yazışmasında skill klasöründen `python3 scripts/tara.py yeni.md --kaynak eski.md --register is` komutunu çalıştır. Dosya yollarını girdiye göre uyarla. Tarayıcı sayı, adres, özel ad, kod, alıntı, atıf ve temkin ifadelerindeki değişiklikleri işaretler. Değişen olumsuzluğu ve yer değiştiren sayıları göremez. Bulguları bağlam içinde değerlendir. Tarayıcı yoksa yukarıdaki karşılaştırmayı kendin yap.
 
 ## Çıktı
 
 **Yapıştırılan metin (varsayılan).** Yalnızca son metni ver: önsöz yok, "İşte düzeltilmiş metin:" yok, kapanış yok. Taslak ve ara notlar senin içindir. Kaynak metnin biçimini (paragraf bölümleri, gerçek listeler, imza bloğu) koru.
 
-**Dosya modu.** Kullanıcı bir dosya adı verdiğinde dosyanın güncel hâlini diskten baştan sona oku, bu oturumda kendin yazmış olsan bile. Uzun dosyayı parça parça oku ve her bölümü kapsadığından emin ol. Bütün adımları uygula, dosyaya yalnızca son metni yaz. Yalnızca düzyazıyı değiştir: kod blokları, satır içi kod, komutlar, dosya yolları, YAML üst bilgisi, tablolardaki veriler ve bağlantı hedefleri aynen kalır. Ardından kaç bölümü elden geçirdiğini söyle, kapsayamadığın bölüm varsa adını ver.
+**Dosya ve sohbet eki.** Kaynağın güncel hâlini baştan sona oku. Yalnızca düzyazıyı değiştir. Kod blokları, satır içi kod, komutlar, dosya yolları, YAML üst bilgisi, tablolardaki veriler ve bağlantı hedefleri aynen kalır.
+
+- Kullanıcı bir yerel dosyayı düzenlemeni istediyse ve yazma erişimin varsa son metni dosyaya yaz. Kaç bölümü elden geçirdiğini söyle.
+- Sohbete yüklenen eki ya da salt okunur dosyayı düzenlediğinde son metni yanıtta ver. Kullanıcı dosya isterse ve dosya oluşturabiliyorsan düzenlenmiş bir kopya sun. Kaydetmediğin bir dosyayı değiştirdiğini söyleme.
+- Metnin tamamını okuyamadıysan eksik bölümleri belirt. Asıl dosyanın üzerine kısmi sonuç yazma.
 
 **Gömülü kullanım.** Bu skill başka bir işin parçası olarak çalışıyorsa (bir PR açıklaması, commit mesajı, belge ya da e-posta yazarken) yalnızca son metni kullan, ayrı bir rapor verme.
 
@@ -154,7 +160,7 @@ Bu registerda olağan, dokunmazdım
 - "Dokunma" satırına göre olağan saydığın kullanımları ayrı listele. Kullanıcı neye dokunulmayacağını da görmek ister.
 - Metni kimin yazdığı hakkında hüküm verme. "Bu metni yapay zeka yazmış" ya da "%80 yapay zeka" gibi bir sonuca bu yöntemle varılamaz. Söyleyebileceğin, metinde hangi örüntülerin bulunduğudur. İnsanlar da bu kalıplarla yazar.
 - Metin temizse bunu söyle, bulgu üretmek için zorlama.
-- Kod çalıştırabiliyorsan `python3 scripts/tara.py metin.md` sayımları çıkarır. Raporu yine sen yazarsın: Script yapıyı ve anlamı okuyamaz.
+- Tarayıcı varsa `python3 scripts/tara.py metin.md` ile sayımları çıkarabilirsin. Yapıyı ve anlamı kendin değerlendir.
 
 ## Ne zaman dokunulmaz
 
@@ -169,7 +175,7 @@ Her örüntü bir varsayılan seçimi anlatır ve bir insan bunların her birini
 
 ## Özel durumlar
 
-- **Metin zaten doğalsa** küçük düzeltmelerle (yazım, noktalama) yetin ve bunu bir cümleyle söyle. Yapacak bir şey yokken değişiklik üretme.
+- **Metin zaten doğalsa** gerekli yazım ve noktalama düzeltmeleriyle yetin. Yapacak bir şey yokken değişiklik üretme.
 - **Metin Türkçe değilse ve kullanıcı "Türkçeleştir" diyorsa** metni Türkçeye çevir. Çeviriyi baştan bu dosyadaki ilkelere uygun yaz, kelime kelime çeviri yapma. Çeviri olduğunu belirt.
 - **Kullanıcı sıfırdan Türkçe bir metin yazmanı istiyorsa** (bir konu, taslak ya da madde listesi verip "yaz" diyorsa) aynı ilkelerle yaz: Katalogdaki örüntüleri baştan kurma, cümleyi İngilizce düşünüp çevirme. Değişmez kuralların karşılığı burada kullanıcının verdiği bilgilerdir: Vermediği sayıyı, örneği ve iddiayı sen ekleme. Eksik somut bilgiyi sor ya da köşeli ayraçla yer tutucu bırak (*[eksik: teslim tarihi]*) ve metnin altında hangi yer tutucuların doldurulacağını söyle.
 - **Metin bir yanıtsa** (e-posta cevabı, kod incelemesi yorumu, mesaj) ve konuşmanın öncesi görünüyorsa OKU-01'e bak: Cevap başa gelsin, okurun zaten bildiği arka plan kısalsın. Konuşma görünmüyorsa yalnızca sırayı değiştir, silme.
@@ -611,7 +617,7 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 <a id="nok-01"></a>
 #### NOK-01 · Cümle içinde uzun çizgi (—)
 
-- **Belirti:** Cümle içinde ara söz, açıklama ya da ani dönüş için "—" kullanılıyor.
+- **Belirti:** Cümle içinde ara söz, açıklama ya da ani dönüş için "—" ya da onun yerine " – " kullanılıyor.
 - **Neden yapay:** TDK'ya göre uzun çizgi yalnızca satır başındaki konuşmaları gösterir. Cümle içindeki kullanım İngilizce tipografiden gelir ve yapay zeka metinlerinin en kolay fark edilen izidir.
 - **Ne yapmalı:** Ara söz için virgül, -kısa çizgi- ya da ayraç. Açıklama için iki nokta. Ani dönüş için nokta ve yeni cümle. Bkz. `noktalama.md` §1.
 - **Dokunma:** Satır başındaki diyalog çizgisi. Kullanıcının açıkça korumak istediği tipografi.
@@ -806,9 +812,9 @@ Her blokta bir **Güç** satırı var. Güç, dikkatli bir yazarın o kalıbı b
 <a id="yaz-04"></a>
 #### YAZ-04 · Kesme işareti
 
-- **Belirti:** Kurum adlarına kesme ("Türk Dil Kurumu'na"), yapım ekine kesme ("Türkiye'li"), kısaltmaya yanlış ünlü ("TDK'ya").
+- **Belirti:** Kurum adlarına kesme ("Türk Dil Kurumu'na"), yapım ekine kesme ("Türkiye'li"), özel ada gelen çekim ekinde eksik kesme ("Türkiyede"), kısaltmaya yanlış ünlü ("TDK'ya").
 - **Neden yapay:** Kurum adına kesme koymak hem insanların hem modellerin sık yaptığı bir hatadır. Kısaltmaya gelen yanlış ek ise CEV-06'daki okunuş sorununun bir türüdür.
-- **Ne yapmalı:** Kurum adlarında kesmeyi kaldırın, yapım ekinde ayırmayın, kısaltmaya gelen eki okunuşa uydurun. Bkz. `noktalama.md` §5.
+- **Ne yapmalı:** Kurum adlarında kesmeyi kaldırın, yapım ekinde ayırmayın, öteki özel adlarda çekim ekini kesmeyle ayırın ("Türkiye'de"), kısaltmaya gelen eki okunuşa uydurun. Bkz. `noktalama.md` §5.
 - **Dokunma:** Kullanıcının marka adı yazımı (marka kendi adını kesmeyle yazıyorsa). [Tartışmalı, bkz. CONTRIBUTING.]
 - **Güç:** kural
 - **Önce:** *Başvurular Ankara Üniversitesi'ne yapılacak, sonuçlar TDK'ya bildirilecek.*
@@ -926,6 +932,60 @@ Aşağıdaki bloğu kopyalayın, uygun kategoriye ekleyin, sıradaki numarayı v
 - **Önce:** *Özgün, yapay zeka tarzında bir örnek.*
 - **Sonra:** *Anlamı, sayıları ve özel isimleri aynen koruyan düzeltilmiş hali.*
 ```
+
+
+---
+
+# Ek: references/baglaclar.md
+
+## Bağlaç çeşitlendirme rehberi
+
+Tam envanter, TDK türleri ve kaynakça için `kaynaklar/baglaclar.md` dosyasına bakın. Bu dosya, metinde "ve / ama / çünkü / ayrıca / sonuç olarak" tekeli gördüğünüzde hangi alternatife hangi registerda uzanacağınızı gösterir.
+
+**Etiketler:** R = resmi, G = gündelik, E = edebi, N = nötr (her yerde), ESK = eskimiş (kullanmayın)
+
+### Önce: bağlaca gerçekten gerek var mı?
+
+Yapay zeka metinlerinde bağlaçların çoğu gereksizdir. Alternatif aramadan önce şunları deneyin:
+- **Bağlacı silin, noktayla bölün.** *"Fiyatı uygun ve kalitesi yüksek ve kargo hızlı."* → *"Fiyatı uygun. Kalitesi yüksek, kargo da hızlı."*
+- **Zarf-fiille birleştirin.** *"Dosyayı açtım ve okudum."* → *"Dosyayı açıp okudum."*
+- **Virgülle sıralayın.** *"Geldi ve oturdu ve konuşmaya başladı."* → *"Geldi, oturdu, konuşmaya başladı."*
+- **"da/de" kullanın.** *"Ayrıca kargo ücretsiz."* → *"Kargo da ücretsiz."*
+
+### Alternatif tablosu
+
+| Tekel | İlişki | Alternatifler (registerla) |
+|---|---|---|
+| **ve** | ekleme | zarf-fiil (-ıp, -arak) N · virgülle sıralama N · da/de N · hem ... hem N · üstelik N · hatta N · kaldı ki N/E · bir de G |
+| **ama** | karşıtlık | fakat N · ancak R · oysa N · hâlbuki N · ne var ki R/E · gelgelelim G/E · buna karşın R · yine de N · -sa da N · -mesine rağmen N · ise (karşılaştırma) N · yalnız G |
+| **çünkü** | sebep | zira R/E · -dığı için N · -dığından R · madem(ki) N · ne de olsa G · nitekim R (yalnızca "beklendiği gibi" anlamında) |
+| **bu yüzden / bu nedenle** | sonuç | dolayısıyla R · demek ki N · şu hâlde R/E · öyleyse N · böylece N · bu durumda N |
+| **ayrıca** | ekleme | da/de N · üstelik N · dahası N · bunun yanı sıra R · bir de G |
+| **sonuç olarak / özetle** | toparlama | Önce silmeyi deneyin. Gerekiyorsa: kısacası N · sözün özü G/E · toparlarsak N · uzun lafın kısası G |
+| **eğer ... -sa** | koşul | "eğer"i silin, şart eki yeter · -dığı takdirde R · -mesi hâlinde R · yeter ki G |
+
+### Anlam tuzakları
+
+Bağlaç değiştirmek anlamı değiştirebilir. Aşağıdaki çiftler eş anlamlı **değildir**:
+
+- **ama ≠ oysa.** "Oysa" beklentiyle gerçeğin çeliştiğini, çoğu zaman bir yanılgıyı vurgular. *"Pahalı ama iyi."* cümlesinde "oysa" kullanılamaz.
+- **çünkü ≠ nitekim.** "Nitekim" bir öngörünün doğrulandığını bildirir, sebep bildirmez.
+- **ama ≠ ise.** "İse" iki şeyi karşılaştırır, beklenti çelişkisi bildirmez.
+- **bununla birlikte** hem "buna ek olarak" hem "buna rağmen" anlamına gelebilir. Belirsiz kalıyorsa kullanmayın.
+- **zira** ve **dolayısıyla** gündelik bir mesajda yapay ve ağır durur.
+- **hâlbuki / oysa** suçlama ya da düzeltme tonu taşıyabilir. Nötr bir iş e-postasında "ancak" daha güvenlidir.
+
+### Yazım
+
+- Bitişik yazılan yedi söz: belki, çünkü, hâlbuki, mademki, meğerki, oysaki, sanki. Diğer bağlaç "ki"ler ayrı yazılır: demek ki, kaldı ki, ne var ki.
+- TDK yazımı: **hâlbuki**, **şu hâlde**, **o hâlde**, **lakin**.
+- "ve, veya, ya da, yahut" öncesine ve sonrasına virgül konmaz. Bağlaç "da/de"den sonra virgül konmaz.
+
+### Dozaj
+
+- Bir paragrafta aynı karşıtlık bağlacını en fazla bir kez kullanın.
+- Alternatif bağlaçları sırayla "dağıtmayın". *"Ancak ... Oysa ... Ne var ki ... Buna karşın ..."* dizisi, "ama ... ama ... ama" kadar yapay durur. Amaç çeşitlilik değil, her ilişkiye **en uygun** bağlacı seçmektir.
+- ESK etiketli sözleri (binaenaleyh, mamafih, ezcümle, meğerki, velev ki, hakeza) kullanıcının metninde zaten varsa koruyun. Kendiniz eklemeyin.
 
 
 ---
@@ -1063,60 +1123,6 @@ Genel doğrular için geniş zaman da şimdiki zaman da doğaldır. Geniş zaman
 
 ---
 
-# Ek: references/baglaclar.md
-
-## Bağlaç çeşitlendirme rehberi
-
-Tam envanter, TDK türleri ve kaynakça için `kaynaklar/baglaclar.md` dosyasına bakın. Bu dosya, metinde "ve / ama / çünkü / ayrıca / sonuç olarak" tekeli gördüğünüzde hangi alternatife hangi registerda uzanacağınızı gösterir.
-
-**Etiketler:** R = resmi, G = gündelik, E = edebi, N = nötr (her yerde), ESK = eskimiş (kullanmayın)
-
-### Önce: bağlaca gerçekten gerek var mı?
-
-Yapay zeka metinlerinde bağlaçların çoğu gereksizdir. Alternatif aramadan önce şunları deneyin:
-- **Bağlacı silin, noktayla bölün.** *"Fiyatı uygun ve kalitesi yüksek ve kargo hızlı."* → *"Fiyatı uygun. Kalitesi yüksek, kargo da hızlı."*
-- **Zarf-fiille birleştirin.** *"Dosyayı açtım ve okudum."* → *"Dosyayı açıp okudum."*
-- **Virgülle sıralayın.** *"Geldi ve oturdu ve konuşmaya başladı."* → *"Geldi, oturdu, konuşmaya başladı."*
-- **"da/de" kullanın.** *"Ayrıca kargo ücretsiz."* → *"Kargo da ücretsiz."*
-
-### Alternatif tablosu
-
-| Tekel | İlişki | Alternatifler (registerla) |
-|---|---|---|
-| **ve** | ekleme | zarf-fiil (-ıp, -arak) N · virgülle sıralama N · da/de N · hem ... hem N · üstelik N · hatta N · kaldı ki N/E · bir de G |
-| **ama** | karşıtlık | fakat N · ancak R · oysa N · hâlbuki N · ne var ki R/E · gelgelelim G/E · buna karşın R · yine de N · -sa da N · -mesine rağmen N · ise (karşılaştırma) N · yalnız G |
-| **çünkü** | sebep | zira R/E · -dığı için N · -dığından R · madem(ki) N · ne de olsa G · nitekim R (yalnızca "beklendiği gibi" anlamında) |
-| **bu yüzden / bu nedenle** | sonuç | dolayısıyla R · demek ki N · şu hâlde R/E · öyleyse N · böylece N · bu durumda N |
-| **ayrıca** | ekleme | da/de N · üstelik N · dahası N · bunun yanı sıra R · bir de G |
-| **sonuç olarak / özetle** | toparlama | Önce silmeyi deneyin. Gerekiyorsa: kısacası N · sözün özü G/E · toparlarsak N · uzun lafın kısası G |
-| **eğer ... -sa** | koşul | "eğer"i silin, şart eki yeter · -dığı takdirde R · -mesi hâlinde R · yeter ki G |
-
-### Anlam tuzakları
-
-Bağlaç değiştirmek anlamı değiştirebilir. Aşağıdaki çiftler eş anlamlı **değildir**:
-
-- **ama ≠ oysa.** "Oysa" beklentiyle gerçeğin çeliştiğini, çoğu zaman bir yanılgıyı vurgular. *"Pahalı ama iyi."* cümlesinde "oysa" kullanılamaz.
-- **çünkü ≠ nitekim.** "Nitekim" bir öngörünün doğrulandığını bildirir, sebep bildirmez.
-- **ama ≠ ise.** "İse" iki şeyi karşılaştırır, beklenti çelişkisi bildirmez.
-- **bununla birlikte** hem "buna ek olarak" hem "buna rağmen" anlamına gelebilir. Belirsiz kalıyorsa kullanmayın.
-- **zira** ve **dolayısıyla** gündelik bir mesajda yapay ve ağır durur.
-- **hâlbuki / oysa** suçlama ya da düzeltme tonu taşıyabilir. Nötr bir iş e-postasında "ancak" daha güvenlidir.
-
-### Yazım
-
-- Bitişik yazılan yedi söz: belki, çünkü, hâlbuki, mademki, meğerki, oysaki, sanki. Diğer bağlaç "ki"ler ayrı yazılır: demek ki, kaldı ki, ne var ki.
-- TDK yazımı: **hâlbuki**, **şu hâlde**, **o hâlde**, **lakin**.
-- "ve, veya, ya da, yahut" öncesine ve sonrasına virgül konmaz. Bağlaç "da/de"den sonra virgül konmaz.
-
-### Dozaj
-
-- Bir paragrafta aynı karşıtlık bağlacını en fazla bir kez kullanın.
-- Alternatif bağlaçları sırayla "dağıtmayın". *"Ancak ... Oysa ... Ne var ki ... Buna karşın ..."* dizisi, "ama ... ama ... ama" kadar yapay durur. Amaç çeşitlilik değil, her ilişkiye **en uygun** bağlacı seçmektir.
-- ESK etiketli sözleri (binaenaleyh, mamafih, ezcümle, meğerki, velev ki, hakeza) kullanıcının metninde zaten varsa koruyun. Kendiniz eklemeyin.
-
-
----
-
 # Ek: references/noktalama.md
 
 ## Noktalama ve yazım denetimi
@@ -1185,3 +1191,385 @@ Satır başındaki diyalog çizgisine dokunmayın.
 *birşey → bir şey · herşey → her şey · hiç bir → hiçbir · bir çok → birçok · yada → ya da · yanlız → yalnız · halbuki → hâlbuki (TDK sözlüğü)*
 
 Kullanıcının metninde "halbuki", "dahil", "hala" gibi düzeltme işaretsiz yazımlar varsa ve metin bunu tutarlı biçimde yapıyorsa, bu bir üslup tercihi olabilir. Anlam belirsizliği yaratmıyorsa ("hala/hâlâ" yaratır) üslubu koruyun ve özette belirtin.
+
+
+---
+
+# Ek: examples/01-blog.md
+
+## Örnek 1: Blog yazısı
+
+**Register:** gündelik/blog · **Hitap:** siz · **Kişi:** ben
+
+### Önce
+
+> # Evden Çalışırken Verimliliği Artırmanın 3 Yolu
+>
+> Harika bir konu! Günümüzde uzaktan çalışma, hayatımızın ayrılmaz bir parçası haline gelmiştir. Pandemi sonrasında birçok şirket hibrit modele geçmiş olup çalışanlar evden çalışmanın hem avantajlarını hem de zorluklarını deneyimlemektedir. Bu yazıda, evden çalışırken verimliliğinizi artırmanın yollarına derinlemesine dalacağız.
+>
+> ## 1. Çalışma Alanınızı Ayırın
+>
+> Çalışma alanı, verimlilik açısından son derece kritik bir rol oynamaktadır. Ben üç yıldır evden çalışıyorum ve ilk yıl yatak odasında çalışıyordum ama bu durum uykumu olumsuz etkiliyordu. Daha sonra salonun bir köşesini ofise dönüştürdüm ve bu değişiklik oyunun kurallarını değiştirdi.
+>
+> ## 2. Rutin Oluşturun
+>
+> Rutin, zihnimize "artık iş zamanı" sinyalini vermektedir. Her sabah 08.30'da kahvemi alıp masama oturuyorum — tıpkı ofise gidiyormuş gibi. Bu basit alışkanlık, güne odaklı, enerjik ve motive bir şekilde başlamamı sağlıyor.
+>
+> ## 3. Mola Vermeyi Unutmayın
+>
+> Molalar, verimliliğin göz ardı edilen ama hayati öneme sahip bir unsurudur. Pomodoro tekniğini kullanıyorum: 25 dakika çalışma, 5 dakika mola. Bu yöntem sayesinde gün sonunda daha az yorgun hissediyorum.
+>
+> ## Sonuç
+>
+> Sonuç olarak, evden çalışırken verimliliği artırmak için çalışma alanını ayırmak, rutin oluşturmak ve mola vermek büyük önem taşımaktadır. Günün sonunda, küçük değişiklikler büyük farklar yaratır. Umarım bu ipuçları size yardımcı olur!
+
+### Sonra
+
+> # Evden Çalışırken Verimliliği Artırmanın 3 Yolu
+>
+> Uzaktan çalışma artık hayatımızın bir parçası. Pandemiden sonra birçok şirket hibrit modele geçti ve çalışanlar evden çalışmanın hem avantajlarını hem zorluklarını yaşayarak öğrendi. Bu yazıda evde verimliliğinizi nasıl artırabileceğinizi ayrıntılı olarak anlatacağım.
+>
+> ## 1. Çalışma alanınızı ayırın
+>
+> Verimlilik büyük ölçüde nerede çalıştığınıza bağlı. Üç yıldır evden çalışıyorum. İlk yıl yatak odasındaydım, uykum bozuldu. Sonra salonun bir köşesini ofise çevirdim ve her şey değişti.
+>
+> ## 2. Rutin oluşturun
+>
+> Rutin, zihne "artık iş zamanı" sinyalini verir. Her sabah 08.30'da kahvemi alıp masama oturuyorum, tıpkı ofise gider gibi. Bu basit alışkanlıkla güne odaklanmış ve enerjik başlıyorum.
+>
+> ## 3. Mola vermeyi unutmayın
+>
+> Molalar çoğu zaman göz ardı edilir, oysa verimliliğin vazgeçilmez bir parçasıdır. Ben Pomodoro tekniğini kullanıyorum: 25 dakika çalışma, 5 dakika mola. Akşam olduğunda eskisi kadar yorgun hissetmiyorum.
+>
+> ## Kısacası
+>
+> Ayrı bir çalışma alanı, sabit bir rutin ve düzenli molalar. Küçük değişiklikler, ama fark yaratıyorlar.
+
+### Düzeltilen örüntüler
+
+| ID | Ne değişti |
+|---|---|
+| DOL-01 | "Harika bir konu!" silindi |
+| SOZ-02 | "Günümüzde" silindi |
+| SOZ-01 | "ayrılmaz bir parçası", "son derece kritik bir rol oynamaktadır", "hayati öneme sahip", "büyük önem taşımaktadır" sadeleştirildi |
+| CEV-01 | "derinlemesine dalacağız" → "ayrıntılı olarak anlatacağım". "oyunun kurallarını değiştirdi" → "her şey değişti". "Günün sonunda" silindi |
+| YAPI-03 | "-mektedir/-maktadır" yüklemleri "-yor"a ya da geniş zamana çevrildi |
+| SOZ-04 | "geçmiş olup" iki yükleme bölündü |
+| YAPI-02 | "...ve ilk yıl ... ama bu durum ..." zinciri kısa cümlelere bölündü |
+| NOK-01 | Uzun çizgi virgüle çevrildi |
+| YAPI-05 | "odaklı, enerjik ve motive" → "odaklanmış ve enerjik" (üç sıfattan ikisi aynı şeyi söylüyordu) |
+| YAPI-08 | Sonuç bölümündeki tekrar eden özet kısaltıldı |
+| DOL-02 | "Umarım bu ipuçları size yardımcı olur!" silindi |
+| YAZ-05 | Ara başlıklarda yalnızca ilk sözcük büyük harfle başladı |
+
+### Bilinçli olarak korunanlar
+
+- **Ana başlık ve 3 bölümlü yapı:** Blog yazısı için başlıklar okuyucuya yardım ediyor.
+- **"08.30", "25 dakika", "5 dakika", "üç yıl", "Pomodoro":** sayılar ve terimler aynen kaldı.
+- **"siz" hitabı ve birinci tekil anlatıcı.**
+- **"Sonuç" bölümü kaldırılmadı, "Kısacası" olarak kısaltıldı:** Okur bu bölümü bekliyor, ama tekrarın boyu azaldı.
+- **Eksiltili cümle (bir tane):** "Ayrı bir çalışma alanı, sabit bir rutin ve düzenli molalar." Blog registerında kapanışta yerinde.
+
+### Not
+
+"gün sonunda daha az yorgun hissediyorum" → "Akşam olduğunda eskisi kadar yorgun hissetmiyorum": Anlam aynı (karşılaştırma korunuyor), "gün sonunda" ifadesi "Günün sonunda" deyimiyle karışmasın diye değiştirildi. Bu tür değişiklikleri denetlerken iddianın yönünü (daha az yorgun) kontrol edin.
+
+
+---
+
+# Ek: examples/02-eposta.md
+
+## Örnek 2: İş e-postası
+
+**Register:** iş yazışması (yarı resmi) · **Hitap:** siz · **Kişi:** biz
+
+### Önce
+
+> **Konu:** Proje Teslim Tarihi Hakkında Bilgilendirme
+>
+> Merhaba Selin Hanım,
+>
+> Umarım bu e-posta sizi iyi bulur.
+>
+> Bu e-postayı, Lodos Lojistik projesinin teslim tarihi ile ilgili olarak sizi bilgilendirmek amacıyla yazmaktayım. Ekibimiz tarafından yapılan değerlendirmeler sonucunda, entegrasyon aşamasında bazı teknik zorluklarla karşılaşıldığı tespit edilmiştir.
+>
+> **Mevcut Durum:**
+> - API entegrasyonu %80 oranında tamamlanmıştır.
+> - Test süreci henüz başlamamıştır.
+> - Ödeme modülünde beklenmedik bir uyumsuzluk tespit edilmiştir.
+>
+> Bu bağlamda, söz konusu zorluklar göz önünde bulundurulduğunda, teslim tarihinin 14 Kasım'dan 28 Kasım'a ertelenmesinin uygun olacağı değerlendirilmektedir. Bu durumun yaratacağı olası aksaklıklar için şimdiden özür dileriz.
+>
+> Konuyu daha detaylı bir şekilde görüşmek için bu hafta içinde kısa bir toplantı ayarlayabilirsek çok memnun oluruz. Herhangi bir sorunuz olması durumunda lütfen benimle iletişime geçmekten çekinmeyin.
+>
+> Saygılarımla,
+> Kerem Aydın
+> Proje Yöneticisi
+
+### Sonra
+
+> **Konu:** Lodos Lojistik projesinde teslim tarihi
+>
+> Merhaba Selin Hanım,
+>
+> Lodos Lojistik projesinin teslim tarihiyle ilgili sizi bilgilendirmek istiyorum. Ekibimizin değerlendirmesine göre entegrasyon aşamasında bazı teknik zorluklar çıktı. API entegrasyonunun %80'i tamamlandı, ama test süreci henüz başlamadı. Ödeme modülünde de beklenmedik bir uyumsuzluk tespit ettik.
+>
+> Bu nedenle teslim tarihini 14 Kasım'dan 28 Kasım'a ertelemenin uygun olacağını düşünüyoruz. Bunun yaratabileceği aksaklıklar için şimdiden özür dileriz.
+>
+> Konuyu ayrıntılı konuşmak için bu hafta kısa bir toplantı ayarlayabilirsek çok seviniriz. Sorularınız için bana her zaman yazabilirsiniz.
+>
+> Saygılarımla,
+> Kerem Aydın
+> Proje Yöneticisi
+
+### Düzeltilen örüntüler
+
+| ID | Ne değişti |
+|---|---|
+| DOL-01 | "Umarım bu e-posta sizi iyi bulur." silindi (*I hope this email finds you well* çevirisi) |
+| SOZ-04 | "ile ilgili olarak ... amacıyla yazmaktayım" → "ile ilgili sizi bilgilendirmek istiyorum" |
+| YAPI-04 / CEV-03 | "Ekibimiz tarafından yapılan değerlendirmeler sonucunda ... tespit edilmiştir" → "Ekibimizin değerlendirmesine göre ... çıktı" |
+| BIC-01 | "Mevcut Durum" başlığı ve üç madde düzyazıya çevrildi. Üç bilginin üçü de korundu |
+| SOZ-02 | "Bu bağlamda, söz konusu ... göz önünde bulundurulduğunda" → "Bu nedenle" |
+| YAPI-03 | "değerlendirilmektedir" → "düşünüyoruz" (konuşan belli: ekip) |
+| DOL-02 | "iletişime geçmekten çekinmeyin" kalıbı sade bir kapanışa çevrildi |
+| NOK-03 | "%80 oranında" → "%80'i" (biçim, değer aynı) |
+
+### Bilinçli olarak korunanlar
+
+- **Selamlama, imza, unvan:** E-posta biçiminin parçası.
+- **"siz" hitabı ve özür cümlesi:** Ton ve içerik.
+- **Tarihler (14 Kasım, 28 Kasım), "%80", "Lodos Lojistik", "API":** aynen.
+- **"uygun olacağını düşünüyoruz":** Kaynakta bu bir karar değil, bir öneriydi ("uygun olacağı değerlendirilmektedir"). "Teslim tarihini 28 Kasım'a erteliyoruz" yazmak iddianın gücünü değiştirirdi.
+- **Edilgen → etken dönüşümü** yalnızca öznenin metinde açıkça bulunduğu yerde yapıldı ("Ekibimiz").
+
+### Not
+
+"tespit edilmiştir" → "tespit ettik": Öznenin "biz" (ekip) olduğu kaynakta açık, bu yüzden güvenli bir dönüşüm. Konu satırı da kısaltıldı. Bilgi ("teslim tarihi", proje adı) korundu, "Hakkında Bilgilendirme" dolgusu çıkarıldı.
+
+
+---
+
+# Ek: examples/03-akademik.md
+
+## Örnek 3: Akademik paragraf
+
+**Register:** akademik · **Kişi:** edilgen/nesnel
+
+Akademik metinde amaç gündelikleştirmek değil, **yoğunluğu azaltmaktır.** "-mektedir" çekimi ve edilgen yapı registerın parçasıdır, tamamen kaldırılmaz. Devrik ve eksiltili cümle kullanılmaz.
+
+### Önce
+
+> Günümüzde dijital okuryazarlık, eğitim alanında giderek artan bir öneme sahip olmaktadır. Bu bağlamda, söz konusu çalışmada ortaokul öğrencilerinin dijital okuryazarlık düzeyleri incelenmektedir. Araştırmanın örneklemini İzmir ilinde bulunan 4 ortaokulda öğrenim gören 312 öğrenci oluşturmaktadır. Veriler, Dijital Okuryazarlık Ölçeği aracılığıyla toplanmış olup SPSS 26 programı kullanılarak analiz edilmiştir. Elde edilen bulgular, öğrencilerin dijital okuryazarlık düzeylerinin orta seviyede olduğunu göstermektedir. Ayrıca, cinsiyet değişkenine göre anlamlı bir farklılık bulunmamaktadır, ancak sınıf düzeyi arttıkça puanların da arttığı görülmektedir. Sonuç olarak, dijital okuryazarlık eğitiminin müfredata entegre edilmesi büyük önem taşımaktadır.
+
+### Sonra
+
+> Dijital okuryazarlık eğitim alanında giderek önem kazanmaktadır. Bu çalışmada ortaokul öğrencilerinin dijital okuryazarlık düzeyleri incelenmiştir. Araştırmanın örneklemini İzmir ilindeki 4 ortaokulda öğrenim gören 312 öğrenci oluşturmaktadır. Dijital Okuryazarlık Ölçeği ile toplanan veriler SPSS 26 programıyla analiz edilmiştir. Bulgular, öğrencilerin dijital okuryazarlık düzeylerinin orta seviyede olduğunu göstermektedir. Cinsiyete göre anlamlı bir farklılık bulunmazken sınıf düzeyi arttıkça puanların da arttığı görülmüştür. Bu sonuçlar, dijital okuryazarlık eğitiminin müfredata entegre edilmesi gerektiğine işaret etmektedir.
+
+### Düzeltilen örüntüler
+
+| ID | Ne değişti |
+|---|---|
+| SOZ-02 | "Günümüzde", "Bu bağlamda, söz konusu" silindi |
+| CEV-02 | "artan bir öneme sahip olmaktadır" → "önem kazanmaktadır" |
+| SOZ-04 | "toplanmış olup ... analiz edilmiştir" → sıfat-fiille tek cümle: "toplanan veriler ... analiz edilmiştir" |
+| YAPI-02 | "Ayrıca, ... bulunmamaktadır, ancak ..." → "-mazken" zarf-fiiliyle tek cümle |
+| YAPI-03 | 9 cümlenin 8'i "-mektedir/-miştir" ile bitiyordu. Yöntem cümleleri geçmiş zamana ("incelenmiştir", "görülmüştür") çekildi, bir yüklem zarf-fiile dönüştü. Böylece çekimler çeşitlendi. Bulgu ve örneklem cümleleri "-mektedir" ile kaldı |
+| SOZ-01 / YAPI-08 | "Sonuç olarak, ... büyük önem taşımaktadır" → "Bu sonuçlar, ... gerektiğine işaret etmektedir" |
+
+### Bilinçli olarak korunanlar
+
+- **Edilgen çatı:** Akademik yöntem dilinin parçası. "İnceledik" ya da "analiz ettik" yazılmadı.
+- **"-mektedir" çekiminin bir kısmı:** Bulgu bildiren cümlelerde ("göstermektedir", "oluşturmaktadır") registerın gereği.
+- **312, 4, SPSS 26, İzmir, Dijital Okuryazarlık Ölçeği:** aynen. Ölçek adı özel isim olduğu için büyük harfle kaldı.
+- **"orta seviyede", "anlamlı bir farklılık":** istatistiksel terimler değiştirilmedi.
+- **Son cümlenin iddia gücü:** Kaynakta bir öneri vardı ("büyük önem taşımaktadır"). Sonrası da bir öneri ("gerektiğine işaret etmektedir"). "kanıtlamaktadır" gibi daha güçlü bir fiil seçilmedi.
+
+### Not
+
+"incelenmektedir" → "incelenmiştir": Akademik yazımda yöntem bölümü çoğu zaman geçmiş zamanla yazılır, ama bazı dergiler şimdiki zaman ister. Kullanıcının bağlamı belli değilse bu dönüşüm küçük bir üslup tercihidir, anlam kaymasına yol açmaz.
+
+
+---
+
+# Ek: examples/04-urun-aciklamasi.md
+
+## Örnek 4: Ürün açıklaması
+
+**Register:** pazarlama/e-ticaret · **Hitap:** siz
+
+### Önce
+
+> ## Kumtaşı Atölye El Yapımı Kahve Fincanı Seti
+>
+> Kahve keyfinize yepyeni bir boyut kazandırmaya hazır mısınız? ☕✨
+>
+> Kumtaşı Atölye'nin usta zanaatkarları tarafından özenle üretilen bu set, geleneksel el işçiliği ile modern tasarımı mükemmel bir şekilde bir araya getiriyor. Her bir fincan, benzersiz, zarif ve eşsiz bir karaktere sahiptir — çünkü hiçbiri bir diğerinin aynısı değildir!
+>
+> **Öne Çıkan Özellikler:**
+> - 🎨 **El Yapımı:** Her parça tek tek elde şekillendirilmektedir.
+> - 🔥 **Dayanıklı:** 1200°C'de pişirilmiş yüksek kaliteli seramik.
+> - 🌿 **Doğal:** Kurşunsuz ve gıdaya uygun sır.
+> - 📏 **Ölçüler:** 90 ml kapasite, 6.5 cm yükseklik.
+>
+> Bu set sadece bir fincan seti değil, aynı zamanda sevdiklerinize verebileceğiniz anlamlı bir hediye! Bulaşık makinesinde yıkanabilir, ancak elde yıkanması tavsiye edilmektedir.
+>
+> Kahve deneyiminizi bir üst seviyeye taşıyın! 🚀
+
+### Sonra
+
+> ## Kumtaşı Atölye El Yapımı Kahve Fincanı Seti
+>
+> Kumtaşı Atölye ustalarının elde şekillendirdiği bu set, geleneksel işçiliği modern bir tasarımla buluşturuyor. Fincanların her biri tek tek yapıldığı için hiçbiri ötekinin aynısı değil.
+>
+> **Özellikler**
+> - **El yapımı:** Her parça tek tek elde şekillendiriliyor.
+> - **Dayanıklı:** 1200 °C'de pişirilmiş yüksek kaliteli seramik.
+> - **Doğal:** Kurşunsuz, gıdaya uygun sır.
+> - **Ölçüler:** 90 ml kapasite, 6,5 cm yükseklik.
+>
+> Sevdiklerinize anlamlı bir hediye olarak da verebilirsiniz. Bulaşık makinesinde yıkanabilir, ama elde yıkamanızı öneririz.
+
+### Düzeltilen örüntüler
+
+| ID | Ne değişti |
+|---|---|
+| SOZ-06 / YAPI-07 | "Kahve keyfinize yepyeni bir boyut kazandırmaya hazır mısınız?" açılış sorusu silindi |
+| CEV-03 | "zanaatkarları tarafından özenle üretilen" → "ustalarının elde şekillendirdiği" |
+| SOZ-03 | "mükemmel bir şekilde" silindi |
+| YAPI-05 / CEV-02 | "benzersiz, zarif ve eşsiz bir karaktere sahiptir" → çıkarıldı. Üç sıfat da "hiçbiri aynı değil" bilgisini tekrar ediyordu, o bilgi korundu |
+| NOK-01 | Uzun çizgi kaldırıldı, cümle "için" ile yeniden kuruldu |
+| NOK-04 | 6 emoji ve 3 ünlem kaldırıldı |
+| YAPI-06 | "sadece bir fincan seti değil, aynı zamanda ... hediye" → "hediye olarak da verebilirsiniz" |
+| NOK-03 | "6.5 cm" → "6,5 cm" (ondalık virgül, değer aynı). "1200°C" → "1200 °C" |
+| YAPI-04 | "tavsiye edilmektedir" → "öneririz" |
+| DOL-02 | "Kahve deneyiminizi bir üst seviyeye taşıyın!" silindi |
+
+### Bilinçli olarak korunanlar
+
+- **Özellik listesi:** E-ticaret sayfasında taranacak bilgi. Liste korundu, yalnızca emojiler çıkarıldı.
+- **Bütün teknik değerler:** 1200 °C, kurşunsuz, gıdaya uygun, 90 ml, 6,5 cm, bulaşık makinesi bilgisi.
+- **Ürün ve marka adı:** "Kumtaşı Atölye El Yapımı Kahve Fincanı Seti" başlığı aynen kaldı. Marka adı "Kumtaşı Atölye" bir şirket adı. Kaynaktaki "Kumtaşı Atölye'nin" yazımı "Kumtaşı Atölye ustalarının" biçimine dönüştüğü için kesme sorunu ortadan kalktı.
+
+### Not
+
+**"6.5 cm" → "6,5 cm":** Bağlamda (fincan yüksekliği) değerin altı buçuk santimetre olduğu açık, dönüşüm güvenli. Bağlam belirsiz olsaydı dokunulmazdı.
+
+**"1200 °C":** TDK Yazım Kılavuzu'ndaki örnek (*-2 °C*) sayı ile derece simgesi arasında boşluk bırakır. Ancak kılavuzda bu konuda ayrı bir kural yoktur. Bu, değer değiştirmeyen küçük bir biçim düzeltmesidir.
+
+
+---
+
+# Ek: examples/05-linkedin.md
+
+## Örnek 5: LinkedIn gönderisi
+
+**Register:** sosyal medya (profesyonel) · **Kişi:** ben
+
+### Önce
+
+> 🚀 Yeni bir yolculuğa başlıyorum! 🚀
+>
+> 5 yıllık Kuzey Bank serüvenimin ardından, bugün itibarıyla Pusula Ödeme'de Ürün Müdürü olarak yeni bir sayfa açıyorum.
+>
+> Kuzey Bank'ta geçirdiğim süre boyunca; inanılmaz bir ekiple çalışma, son derece değerli deneyimler edinme ve kariyerimde önemli bir dönüm noktası yaşama fırsatına sahip oldum. Bu süreçte bana destek olan herkese sonsuz teşekkürlerimi sunarım. 🙏
+>
+> Peki, bu yeni rolde beni ne bekliyor? Kısacası: milyonlarca kullanıcının günlük finansal deneyimini şekillendiren ürünler geliştirmek. Fintech ekosistemi hızla gelişmekte olup bu dönüşümün bir parçası olmak beni son derece heyecanlandırıyor.
+>
+> Unutmayın: Her son, aslında yeni bir başlangıçtır. 💡
+>
+> #KariyerYolculuğu #Fintech #YeniBaşlangıçlar #ÜrünYönetimi
+
+### Sonra
+
+> Kuzey Bank'ta geçen 5 yılın ardından bugün Pusula Ödeme'de Ürün Müdürü olarak başlıyorum.
+>
+> Kuzey Bank'ta harika bir ekiple çalıştım, çok şey öğrendim. Kariyerimin dönüm noktalarından biri orada yaşandı. Bu süreçte bana destek olan herkese teşekkür ederim.
+>
+> Yeni rolümde milyonlarca kullanıcının günlük finansal deneyimini şekillendiren ürünler geliştireceğim. Fintech ekosistemi hızla gelişiyor, bu dönüşümün bir parçası olmak beni çok heyecanlandırıyor.
+>
+> #KariyerYolculuğu #Fintech #YeniBaşlangıçlar #ÜrünYönetimi
+
+### Düzeltilen örüntüler
+
+| ID | Ne değişti |
+|---|---|
+| NOK-04 | 5 emoji ve açılış ünlemleri kaldırıldı |
+| SOZ-06 | "Yeni bir yolculuğa başlıyorum", "serüven", "yeni bir sayfa açıyorum" → düz bilgi |
+| YAPI-05 / CEV-02 | "...çalışma, ... edinme ve ... yaşama fırsatına sahip oldum" üçlüsü üç ayrı yükleme bölündü. Üç bilgi de korundu |
+| SOZ-03 | "inanılmaz", "son derece değerli", "sonsuz", "son derece" sadeleştirildi |
+| YAPI-07 | "Peki, bu yeni rolde beni ne bekliyor? Kısacası: ..." → doğrudan cümle |
+| SOZ-04 | "gelişmekte olup" → "gelişiyor," |
+| DOL-02 | "Unutmayın: Her son, aslında yeni bir başlangıçtır." silindi |
+| NOK (noktalı virgül) | "süre boyunca; inanılmaz..." cümlesindeki yanlış noktalı virgül sorunu cümle yeniden kurulduğu için ortadan kalktı |
+
+### Bilinçli olarak korunanlar
+
+- **Hashtag'ler:** Platformun işlevsel parçası. Sayıları ve yazımları aynen kaldı.
+- **Kurum adları ve unvan:** Kuzey Bank, Pusula Ödeme, Ürün Müdürü (unvan büyük harfle).
+- **"5 yıl", "milyonlarca kullanıcı":** aynen.
+- **Birinci tekil anlatım ve heyecan ifadesi:** LinkedIn registerında kişisel ton yerinde. "Son derece" yerine "çok" konarak heyecan korundu.
+
+### Not
+
+**"bugün itibarıyla"** → **"bugün":** "İtibarıyla" resmi yazışma dilinden geliyor ve gönderinin tonuna uymuyor. Anlam aynı.
+
+**"5 yıllık serüvenimin ardından ... yeni bir sayfa açıyorum"** → **"Kuzey Bank'ta geçen 5 yılın ardından ... başlıyorum":** "Kuzey Bank'tan ayrıldım" demek daha doğal olurdu, ama kaynakta "ayrıldım" açıkça yazmıyor. Yalnızca çıkarım yoluyla anlaşılıyor. Skill, çıkarımı açık bilgiye dönüştürmez, bu yüzden temkinli olan biçim seçildi.
+
+
+---
+
+# Ek: examples/06-teknik-dokuman.md
+
+## Örnek 6: Teknik doküman
+
+**Register:** teknik doküman (iş yazışmasına yakın, yalın) · **Hitap:** siz · **Kişi:** edilgen ve emir
+
+### Önce
+
+> ## Kurulum Ve Yapılandırma
+>
+> Bu bölümde, Kervan API'sinin kurulumunu derinlemesine ele alacağız. Kurulum işleminin gerçekleştirilebilmesi için Node.js 20 veya üzeri bir sürüme sahip olmanız gerekmektedir. Bağımlılıkların yüklenmesinin ardından `.env` dosyasının oluşturulması gerekmektedir.
+>
+> - **Önbellek:** Yanıtlar Redis'de 15 dakika boyunca saklanmaktadır.
+> - **Hız sınırı:** Her anahtar için dakikada 60 istek sınırı uygulanmaktadır.
+>
+> Sınırı aşan istekler kuyruğa alınmaz — bunun yerine 429 hata kodu döndürülür. Cache'ı temizlemek için `npm run cache:clear` komutunu çalıştırabilirsiniz.
+>
+> Umarım bu rehber faydalı olmuştur!
+
+### Sonra
+
+> ## Kurulum ve Yapılandırma
+>
+> Kervan API'sini kurmak için Node.js 20 veya üzeri bir sürüm gerekir. Bağımlılıkları yükledikten sonra `.env` dosyasını oluşturun.
+>
+> Yanıtlar Redis'te 15 dakika saklanır. Her anahtar için dakikada 60 istek sınırı uygulanır. Sınırı aşan istekler kuyruğa alınmaz, bunun yerine 429 hata kodu döndürülür. Cache'i temizlemek için `npm run cache:clear` komutunu çalıştırabilirsiniz.
+
+### Düzeltilen örüntüler
+
+| ID | Ne değişti |
+|---|---|
+| DOL-01 / CEV-01 | "Bu bölümde ... derinlemesine ele alacağız" silindi. Bölüm doğrudan ilk gereksinimle başlıyor |
+| SOZ-07 | "Kurulum işleminin gerçekleştirilebilmesi için" → "kurmak için"; "yüklenmesinin ardından ... oluşturulması gerekmektedir" → "yükledikten sonra ... oluşturun" |
+| CEV-02 | "bir sürüme sahip olmanız gerekmektedir" → "bir sürüm gerekir" |
+| YAPI-03 | Dört "-mektedir" yüklemi geniş zamana çevrildi |
+| BIC-02 | İki kalın etiketli madde düzyazıya çevrildi. "Önbellek" ve "Hız sınırı" etiketleri cümlelerin konusu zaten |
+| NOK-01 | Uzun çizgi virgül oldu |
+| CEV-06 | "Redis'de" → "Redis'te", "Cache'ı" → "Cache'i" |
+| YAZ-05 | Başlıkta "Ve" → "ve" |
+| DOL-02 | "Umarım bu rehber faydalı olmuştur!" silindi |
+
+### Bilinçli olarak korunanlar
+
+- **Kod ve dosya adları:** `.env`, `npm run cache:clear` aynen.
+- **Sayılar ve adlar:** "Node.js 20", "15 dakika", "dakikada 60 istek", "429", "Kervan API", "Redis".
+- **Terimler:** "cache" ve "önbellek" kaynakta ikisi de geçiyor. Birini ötekine çevirmek yazarın terim tercihine karışmak olurdu (bkz. ASI-04).
+- **"veya üzeri":** "ya da" ile değiştirmek için bir neden yok.
+- **"çalıştırabilirsiniz":** Kaynak bunu bir zorunluluk olarak değil bir olanak olarak sunuyor. "Çalıştırın" yazmak kipi değiştirirdi. `.env` cümlesinde ise kaynak zaten zorunluluk bildiriyordu ("gerekmektedir"), emir kipi onu karşılıyor.
+- **Edilgen yüklemler:** "saklanır", "uygulanır", "döndürülür". Eylemi yapan sistem. Teknik dokümanda edilgen olağandır, özne uydurmaya gerek yok.
+- **Başlık:** Başlık kaldırılmadı, çünkü bu bir dokümanın bölümü. Yalnızca bağlacın büyük harfi düzeltildi.
+
+### Not
+
+Teknik dokümanda devrik cümle, söylem sözcüğü ve kısa vurgu cümlesi kullanılmadı. Buradaki iş neredeyse tamamen silmek ve yüklemi sadeleştirmek. Cümle uzunlukları birbirine yakın kaldı. Adım adım okunan bir kurulum metninde bu bir kusur değildir (bkz. YAPI-01, Dokunma).

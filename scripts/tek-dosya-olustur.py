@@ -1,60 +1,89 @@
 #!/usr/bin/env python3
-"""Skill'i ChatGPT, Gemini vb. için tek bir Markdown dosyasında birleştirir.
+"""Sohbetler için Markdown dosyasını, skill ve eklenti ZIP'lerini üretir.
 
-Kullanım:  python3 scripts/tek-dosya-olustur.py
-Çıktılar:  dist/turkish-humanizer-tek-dosya.md  (ChatGPT, Gemini vb. için)
-           dist/turkish-humanizer.zip              (Claude.ai'ye yüklemek için)
-
-Skill dosyalarında bir değişiklik yaptıysanız bu script'i yeniden çalıştırıp
-çıktıyı da commit'leyin.
+Kullanım: python3 scripts/tek-dosya-olustur.py
 """
+import json
 import re
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "turkish-humanizer"
-OUT = ROOT / "dist" / "turkish-humanizer-tek-dosya.md"
-REFS = ["ai-oruntuleri.md", "cumle-turleri.md", "baglaclar.md", "noktalama.md"]
+DIST = ROOT / "dist"
+HEADER = """# Turkish Humanizer
 
-HEADER = """# Turkish Humanizer: tek dosya sürümü
-
-> Bu dosya, turkish-humanizer Claude skill'inin ChatGPT, Gemini ve benzeri
-> yapay zeka araçlarında kullanılabilmesi için tek dosyada birleştirilmiş
-> hâlidir. Otomatik üretilir, elle düzenlemeyin
-> (`scripts/tek-dosya-olustur.py`).
+> Bu kılavuz Türkçe metinleri doğallaştırmak ve üslup denetimi yapmak içindir.
+> Kuralları kullanıcının verdiği metne uygula. `references/` ve `examples/`
+> dosyalarını aşağıdaki eklerde bulabilirsin. Bu sürümde Python tarayıcısı
+> yok. Sayıları ve diğer bilgileri kaynakla kendin karşılaştır.
 >
-> **Yapay zekaya not:** Aşağıda `references/...` diye anılan dosyaların
-> hepsi bu belgenin içinde, aynı adı taşıyan "Ek" başlıkları altında yer
-> alır. Kullanıcı bir Türkçe metni insanlaştırmanı, doğallaştırmanı ya da
-> Türkçeleştirmeni istediğinde bu belgedeki kurallara göre çalış.
+> Bu dosyayı `scripts/tek-dosya-olustur.py` üretir. Elle düzenlemeyin.
 
 """
 
-def strip_frontmatter(text: str) -> str:
-    return re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
 
 def demote(text: str) -> str:
-    # Başlıkları bir seviye aşağı al ki ekler ana belgenin altında dursun.
-    return re.sub(r"^(#{1,5}) ", lambda m: "#" + m.group(1) + " ", text, flags=re.M)
+    return re.sub(r"^(#{1,5}) ", r"#\1 ", text, flags=re.M)
 
-def main():
-    parts = [HEADER, strip_frontmatter((SKILL / "SKILL.md").read_text())]
-    for name in REFS:
-        body = (SKILL / "references" / name).read_text()
-        parts.append(f"\n\n---\n\n# Ek: references/{name}\n\n" + demote(body))
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text("".join(parts))
-    print(f"{OUT.relative_to(ROOT)} yazıldı ({OUT.stat().st_size // 1024} KB)")
 
-    # Claude.ai için zip: içinde yalnızca skill klasörü (testler hariç).
-    z = ROOT / "dist" / "turkish-humanizer.zip"
-    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
-        for f in sorted(SKILL.rglob("*")):
-            rel = f.relative_to(SKILL)
-            if f.is_file() and rel.parts[0] != "evals" and f.name != ".DS_Store" and "__pycache__" not in rel.parts:
-                zf.write(f, Path("turkish-humanizer") / rel)
-    print(f"{z.relative_to(ROOT)} yazıldı ({z.stat().st_size // 1024} KB)")
+def single_file(resources):
+    source = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    body = re.sub(r"\A---\n.*?\n---\n", "", source, flags=re.S).lstrip()
+    body = re.sub(r"\A# Turkish Humanizer\n+", "", body)
+    parts = [HEADER, body]
+    for path in resources:
+        text = path.read_text(encoding="utf-8")
+        parts.append(f"\n\n---\n\n# Ek: {path.relative_to(SKILL).as_posix()}\n\n" + demote(text))
+    return "".join(parts)
+
+
+def plugin_manifest():
+    # Ortak alanları al. Her eklenti biçimi skill yollarını ayrı tanımlar.
+    source = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+    fields = ("name", "version", "description", "author", "homepage", "repository", "license", "keywords")
+    manifest = {key: source[key] for key in fields}
+    manifest["$schema"] = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+    interface = {
+        "displayName": "Turkish Humanizer",
+        "shortDescription": "Türkçe metinleri doğallaştırır veya üslubunu denetler",
+        "developerName": source["author"]["name"],
+        "category": "Productivity",
+        "defaultPrompt": [
+            "Bu metni anlamını ve üslubunu koruyarak doğallaştır.",
+            "Metni yeniden yazmadan üslubunu denetle.",
+            "Ekteki metni düzelt ve değişiklikleri kısaca açıkla."
+        ]
+    }
+    manifest["extensions"] = {"com.openai": {"interface": interface}}
+    return (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def archive(destination, files):
+    with zipfile.ZipFile(destination, "w") as output:
+        for path, data in sorted(files.items()):
+            # Dosya tarihleri değiştiğinde aynı içerikten aynı ZIP'i üret.
+            info = zipfile.ZipInfo(path)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            output.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
+
+
+def build(dist):
+    dist.mkdir(exist_ok=True)
+    resources = sorted((SKILL / "references").glob("*.md")) + sorted((SKILL / "examples").glob("*.md"))
+    (dist / "turkish-humanizer-tek-dosya.md").write_text(single_file(resources), encoding="utf-8")
+
+    files = [SKILL / "SKILL.md", SKILL / "agents/openai.yaml", SKILL / "scripts/tara.py", *resources]
+    skill = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in files}
+    archive(dist / "turkish-humanizer.zip", skill)
+    archive(dist / "turkish-humanizer-openai.zip", {
+        "plugin.json": plugin_manifest(),
+        "LICENSE": (ROOT / "LICENSE").read_bytes(),
+        **{f"skills/{path}": data for path, data in skill.items()},
+    })
+
 
 if __name__ == "__main__":
-    main()
+    build(DIST)
+    print("dist/ altında tek dosya sürümü, skill paketi ve OpenAI eklentisi hazır.")

@@ -42,6 +42,44 @@ class Kurallar(unittest.TestCase):
     def test_veden_once_virgul(self):
         self.assertIn("NOK-02", kimlikler("Tasarım, geliştirme, ve test bitti."))
         self.assertNotIn("NOK-02", kimlikler("Tasarım, geliştirme ve test bitti."))
+        self.assertNotIn("NOK-02", kimlikler("Yeni alanlar: `a`, `b` ve `c`."))
+
+    def test_yarim_cizgi(self):
+        self.assertIn("NOK-01", kimlikler("Toplantı uzadı – bütçe konuşuldu."))
+        self.assertNotIn("NOK-01", kimlikler("Ankara – İstanbul seferi 10 – 12 saat sürüyor."))
+
+    def test_karsitlik_kalibi(self):
+        for metin in ("Bu sadece bir uygulama değil, bir yaşam biçimi.", "Mesele hız değil. Mesele güven.",
+                      "Bu sadece bir uygulama değil. Bu bir yaşam biçimi.", "Bu bir ürün değil, bir devrim."):
+            with self.subTest(metin=metin):
+                self.assertIn("YAPI-06", kimlikler(metin))
+        for metin in ("Bu bir hata değil, bilinçli bir tercih.", "Rapor hazır değil. Rapor yarın çıkar.",
+                      "Yalnız değilim, ekip de burada."):
+            with self.subTest(metin=metin):
+                self.assertNotIn("YAPI-06", kimlikler(metin))
+
+    def test_sahip_cikmak_sayilmaz(self):
+        self.assertNotIn("CEV-02", kimlikler("Mahalle parkına sahip çıktı."))
+
+    def test_baglac_de(self):
+        for metin in ("Bende geliyorum.", "Sizde bilirsiniz.", "Bizde katılacağız."):
+            with self.subTest(metin=metin):
+                self.assertIn("YAZ-01", kimlikler(metin))
+        for metin in ("Bizde gelir vergisi yüksek.", "Bende bilgi yok.", "Sizde yapılacak iş çok."):
+            with self.subTest(metin=metin):
+                self.assertNotIn("YAZ-01", kimlikler(metin))
+
+    def test_bitisik_soru_eki(self):
+        for metin in ("Geliyormusun?", "Raporu yetiştirebilecekmisiniz?", "Yer varmı?", "Bu doğrumu?"):
+            with self.subTest(metin=metin):
+                self.assertIn("YAZ-03", kimlikler(metin))
+        for metin in ("Geliyor musun?", "Gelmiyormuş.", "Kendi doğrumu savundum.", "Kömürümüz bitti."):
+            with self.subTest(metin=metin):
+                self.assertNotIn("YAZ-03", kimlikler(metin))
+
+    def test_eksik_kesme(self):
+        self.assertIn("YAZ-04", kimlikler("Türkiyede yaşıyorum, İzmirde çalışıyorum."))
+        self.assertNotIn("YAZ-04", kimlikler("Türkiye'de Ankaralı bir Avrupai mimar var."))
 
     def test_yuzde_bicimi(self):
         self.assertIn("NOK-03", kimlikler("Satışlar 12.5% arttı."))
@@ -113,7 +151,14 @@ class Kurallar(unittest.TestCase):
 
     def test_baglac_tekeli_paragraf_basina_sayilir(self):
         self.assertIn("YAPI-02", kimlikler("Hızlı ve kolay ve ucuz ve sağlam ve hafif bir ürün."))
-        self.assertNotIn("YAPI-02", kimlikler("Elma ve armut aldım.\n\nÇay ve kahve içtik."))
+        self.assertNotIn("YAPI-02", kimlikler("Elma ve armut ve nar aldım.\n\nÇay ve kahve ve süt içtik."))
+
+    def test_paragraf_ve_satir_korunur(self):
+        metin = "Bir.\n\nİki.\n\n- Madde\n\nŞirket büyümektedir. Gelir artmaktadır."
+        self.assertEqual(len(tara.paragraflar(tara.duzyazi(metin))), 4)
+        bulgu = next(b for b in tara.tara(metin)["bulgular"] if b["kimlik"] == "YAPI-03")
+        self.assertEqual(bulgu["yerler"][0]["satir"], 7)
+        self.assertIn("2 cümleden 2", bulgu["yerler"][0]["kesit"])
 
     def test_mektedir_yigilmasi(self):
         metin = "Şirket büyümektedir. Ekip genişlemektedir. Gelir artmaktadır."
@@ -148,6 +193,11 @@ class Okunus(unittest.TestCase):
         metin = ("2015'te kurulduk. %8'den %3'e düştü. 1990'larda, 2000'li yıllarda. 4'üncü ve 2'nci sırada. "
                  "6'sı geldi. 14.00'te ve 09.15'te başlar. 14.03.2024'te imzalandı. 1.500'den fazla. v2.5'te düzeldi.")
         self.assertEqual(self.kesitler(metin), [])
+
+    def test_sira_sayisi_eki(self):
+        self.assertIn("6'ıncı → 6'ncı", self.kesitler("6'ıncı oldu.")[0])
+        self.assertIn("4'ncü → 4'üncü", self.kesitler("4'ncü oldu.")[0])
+        self.assertEqual(self.kesitler("5'inci, 6'ncı, 20'nci, 9'uncu ve 100'üncü sırada."), [])
 
     def test_kisaltma_ve_yabanci_sozcuk(self):
         self.assertEqual(len(self.kesitler("Sonuç TDK'ya bildirildi. cache'ı temizleyip Slack'de duyurduk.")), 3)
@@ -215,7 +265,7 @@ class Karsilastirma(unittest.TestCase):
     def test_degisen_sayi_yakalanir(self):
         yeni = self.KAYNAK.replace("12.5%", "%15")
         sonuc = tara.karsilastir(self.KAYNAK, yeni)
-        self.assertEqual(sonuc["eksik_sayilar"], ["125"])
+        self.assertEqual(sonuc["eksik_sayilar"], ["12.5"])
         self.assertEqual(sonuc["yeni_sayilar"], ["15"])
 
     def test_dusen_ad_ve_adres_yakalanir(self):
@@ -231,6 +281,60 @@ class Karsilastirma(unittest.TestCase):
         sonuc = tara.karsilastir(self.KAYNAK, self.KAYNAK.replace("artabilir", "artacak"))
         self.assertFalse(sonuc["temiz"])
         self.assertLess(sonuc["temkin"]["yeni"], sonuc["temkin"]["kaynak"])
+
+
+    def fark(self, kaynak, yeni):
+        sonuc = tara.karsilastir(kaynak, yeni)
+        return {k for k, v in sonuc.items() if v and k not in ("temkin", "atif", "temiz")}, sonuc
+
+    def test_ondalik_ayrac_kaybolunca_yakalanir(self):
+        _, sonuc = self.fark("Satışlar 3,5 milyon oldu.", "Satışlar 35 milyon oldu.")
+        self.assertEqual(sonuc["eksik_sayilar"], ["3,5 milyon"])
+        self.assertEqual(sonuc["yeni_sayilar"], ["35 milyon"])
+        self.assertFalse(self.fark("1.500 kişi geldi.", "1,5 kişi geldi.")[1]["temiz"])
+
+    def test_ayni_degerin_yazimlari_eslesir(self):
+        for kaynak, yeni in (("1.500 kişi", "1500 kişi"), ("14:30'da", "14.30'da"), ("3 milyon lira", "3.000.000 lira"),
+                             ("1,500.25 lira", "1.500,25 lira"), ("üç buçuk saat", "3,5 saat"), ("iki bin yirmi üç", "2023"),
+                             ("altı kişi", "6 kişi"), ("ikinci çeyrek", "2. çeyrek"), ("yüz elli bin", "150.000")):
+            with self.subTest(kaynak=kaynak):
+                self.assertTrue(tara.karsilastir(kaynak, yeni)["temiz"])
+
+    def test_yaziyla_sayi(self):
+        self.assertFalse(tara.karsilastir("Üç kişi katıldı.", "Beş kişi katıldı.")["temiz"])
+        self.assertFalse(tara.karsilastir("İkinci çeyrekte düştü.", "Üçüncü çeyrekte düştü.")["temiz"])
+
+    def test_cok_anlamli_sozcuk_sayi_sayilmaz(self):
+        kaynak = "Su altı çekimi bitti, ekip yemek yedi. Bir de asık yüz vardı."
+        self.assertTrue(tara.karsilastir(kaynak, "Çekim bitti, ekip doydu.")["temiz"])
+
+    def test_dusen_tekrar_bildirilir(self):
+        alanlar, _ = self.fark("Ocakta 12 kişi geldi. Şubatta da 12 kişi geldi.", "Ocakta 12 kişi geldi. Şubatta da gelen oldu.")
+        self.assertEqual(alanlar, {"azalan_sayilar"})
+
+    def test_liste_numarasi_sayi_sayilmaz(self):
+        self.assertTrue(tara.karsilastir("1. Kapıyı aç\n2. Işığı yak", "Kapıyı aç, ışığı yak.")["temiz"])
+        self.assertFalse(tara.karsilastir("3. çeyrek iyi geçti.", "4. çeyrek iyi geçti.")["temiz"])
+
+    def test_eklenen_ad_yakalanir(self):
+        _, sonuc = self.fark("Rapor dün yayımlandı.", "Rapor dün Ankara'da Lodos tarafından yayımlandı.")
+        self.assertEqual(sonuc["yeni_adlar"], ["Ankara", "Lodos"])
+
+    def test_cumle_basindaki_kesmeli_ad(self):
+        _, sonuc = self.fark("Rapor çıktı. Lodos'un payı arttı.", "Rapor çıktı. Firmanın payı arttı.")
+        self.assertEqual(sonuc["eksik_adlar"], ["Lodos"])
+
+    def test_kesmesi_kalkan_ek_yeni_ad_sayilmaz(self):
+        self.assertTrue(tara.karsilastir("Veriler İzleme Ağı'na gidiyor.", "Veriler İzleme Ağına gidiyor.")["temiz"])
+
+    def test_kod_ve_alinti(self):
+        self.assertEqual(self.fark("Şunu çalıştırın: `rm a`", "Şunu çalıştırın: `rm b`")[0], {"eksik_kod"})
+        self.assertEqual(self.fark("Ayşe \"yarın geliriz\" dedi.", "Ayşe \"belki geliriz\" dedi.")[0], {"eksik_alintilar"})
+        self.assertTrue(tara.karsilastir("Ayşe \"yarın geliriz.\" dedi.", "Ayşe “yarın geliriz” dedi.")["temiz"])
+
+    def test_silinen_atif_yakalanir(self):
+        self.assertFalse(tara.karsilastir("Uzmanlara göre risk artıyor.", "Risk artıyor.")["temiz"])
+        self.assertTrue(tara.karsilastir("Araştırmalar gösteriyor ki risk artıyor.", "Araştırmalara göre risk artıyor.")["temiz"])
 
 
 class KomutSatiri(unittest.TestCase):
