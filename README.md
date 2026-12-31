@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="assets/logo.png" width="180" height="180" alt="th">
-</p>
-
-<h1 align="center">turkish-humanizer</h1>
+# ![turkish-humanizer](.github/assets/readme.png)
 
 Türkçe metinleri doğallaştırırken anlamı ve yazarın sesini korur. [Codex](#codex), [ChatGPT](#chatgpt), Claude ve [Agent Skills](https://agentskills.io) destekleyen diğer araçlarda kullanabilirsiniz.
 
