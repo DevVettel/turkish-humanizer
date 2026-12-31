@@ -51,9 +51,17 @@ class Dagitim(unittest.TestCase):
         dosyalar.extend(SKILL.glob("examples/*.md"))
         beklenen = {d.relative_to(KOK).as_posix(): d.read_bytes() for d in dosyalar}
         self.assertEqual(zip_oku(self.dizin / "turkish-humanizer.zip"), beklenen)
-        self.assertEqual(set(self.eklenti), {"plugin.json", "LICENSE"} | {"skills/" + ad for ad in beklenen})
+        self.assertEqual(set(self.eklenti), {"plugin.json", "LICENSE", "assets/logo.svg"}
+                         | {"skills/" + ad for ad in beklenen})
         for ad, veri in beklenen.items():
             self.assertEqual(self.eklenti["skills/" + ad], veri)
+
+    def test_eklenti_logosu(self):
+        manifest = json.loads(self.eklenti["plugin.json"])
+        arayuz = manifest["extensions"]["com.openai"]["interface"]
+        for alan in ("logo", "composerIcon"):
+            self.assertEqual(arayuz[alan], "./assets/logo.svg")
+        self.assertEqual(self.eklenti["assets/logo.svg"], (KOK / "assets/logo.svg").read_bytes())
 
     def test_sohbet_ekleri(self):
         metin = (self.dizin / "turkish-humanizer-tek-dosya.md").read_text(encoding="utf-8")

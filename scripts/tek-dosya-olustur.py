@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "turkish-humanizer"
 DIST = ROOT / "dist"
+PLUGIN_LOGO = "assets/logo.svg"
 HEADER = """# Turkish Humanizer
 
 > Bu kılavuz Türkçe metinleri doğallaştırmak ve üslup denetimi yapmak içindir.
@@ -49,6 +50,8 @@ def plugin_manifest():
         "shortDescription": "Türkçe metinleri doğallaştırır veya üslubunu denetler",
         "developerName": source["author"]["name"],
         "category": "Productivity",
+        "logo": f"./{PLUGIN_LOGO}",
+        "composerIcon": f"./{PLUGIN_LOGO}",
         "defaultPrompt": [
             "Bu metni anlamını ve üslubunu koruyarak doğallaştır.",
             "Metni yeniden yazmadan üslubunu denetle.",
@@ -79,6 +82,7 @@ def build(dist):
     archive(dist / "turkish-humanizer.zip", skill)
     archive(dist / "turkish-humanizer-openai.zip", {
         "plugin.json": plugin_manifest(),
+        PLUGIN_LOGO: (ROOT / PLUGIN_LOGO).read_bytes(),
         "LICENSE": (ROOT / "LICENSE").read_bytes(),
         **{f"skills/{path}": data for path, data in skill.items()},
     })

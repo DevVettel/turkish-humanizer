@@ -1,4 +1,4 @@
-# turkish-humanizer
+# ![turkish-humanizer](.github/assets/hero.jpg)
 
 Türkçe metinleri doğallaştırırken anlamı ve yazarın sesini korur. [Codex](#codex), [ChatGPT](#chatgpt), Claude ve [Agent Skills](https://agentskills.io) destekleyen diğer araçlarda kullanabilirsiniz.
 
