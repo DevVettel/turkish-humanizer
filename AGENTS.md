@@ -17,7 +17,8 @@ Skill'i taşınabilir tutun. Talimatları tek bir araca bağlamayın. "Kod çal�
 - `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`: Claude Code eklentisi ve marketplace.
 - `.cursor-plugin/plugin.json`: Cursor eklentisi.
 - `package.json`: pi paketi. `version` alanı eklemeyin, pi git üzerinden kurar.
-- `scripts/tek-dosya-olustur.py`: `dist/` altındaki zip ve tek dosya sürümünü üretir.
+- `scripts/tek-dosya-olustur.py`: `dist/` altındaki zip ve tek dosya sürümünü, ayrıca `claude-eklentisi/` klasörünü üretir.
+- `claude-eklentisi/`: Claude eklenti dizinine gönderilen tarayıcısız sürüm. Elle düzenlemeyin. Dizin betik kabul etmez, klasörün adı ve yeri değişmemeli.
 - `scripts/paket-dogrula.py`: sürüm, açıklama ve katalog tutarlılığını denetler.
 - `CHANGELOG.md`: sürüm notları, en yenisi üstte.
 

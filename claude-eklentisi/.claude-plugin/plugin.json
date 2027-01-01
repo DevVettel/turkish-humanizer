@@ -1,0 +1,22 @@
+{
+  "name": "turkish-humanizer",
+  "displayName": "Turkish Humanizer",
+  "description": "Türkçe metinleri yapay zeka izlerinden arındırıp doğal bir insan yazısına dönüştürür.",
+  "version": "1.3.0",
+  "author": {
+    "name": "Enes Ozturk",
+    "url": "https://github.com/DevVettel"
+  },
+  "homepage": "https://github.com/DevVettel/turkish-humanizer",
+  "repository": "https://github.com/DevVettel/turkish-humanizer",
+  "license": "MIT",
+  "keywords": [
+    "turkish",
+    "türkçe",
+    "writing",
+    "editing",
+    "humanize",
+    "tdk"
+  ],
+  "icon": "./assets/logo.png"
+}

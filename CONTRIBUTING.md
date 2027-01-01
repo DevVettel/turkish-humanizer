@@ -79,6 +79,8 @@ Bir maddenin yanlış olduğunu bulursanız düzeltin ve PR açıklamasında kay
 python3 scripts/tek-dosya-olustur.py
 ```
 
+Aynı komut `claude-eklentisi/` klasörünü de üretir. Claude eklenti dizini bu klasörü okur. Dizin betik kabul etmediği için tarayıcı burada yer almaz. Klasörü elle düzenlemeyin.
+
 `dist/kisa-talimat.txt` elle yazılır. SKILL.md'deki temel kuralları değiştirdiyseniz bu metni ve README.md içindeki kopyasını da güncelleyin. Metin en çok 1.500 karakter olmalı.
 
 ## Pull request kontrol listesi

@@ -8,6 +8,7 @@ En yeni sürüm en üstte. Eski notlar, o sürümde geçerli olan örüntü kiml
 - ChatGPT ve Codex için `dist/turkish-humanizer-openai.zip` eklentisi eklendi. Tek dosya sürümünde dört başvuru dosyası ve altı örnek var.
 - Skill yerel dosya, sohbet eki ve salt okunur dosya için ayrı çıktı yolları kullanıyor. Yalnızca denetim istendiğinde dosyaya yazmıyor. Tarayıcıya erişemediğinde metni kaynakla kendisi karşılaştırıyor.
 - Kısa talimat artık yalnızca denetim isteklerini ve teknik belgelerde korunacak alanları da kapsıyor.
+- Claude eklenti dizini için `claude-eklentisi/` klasörü eklendi. Aynı skill'in tarayıcısız sürümünü içerir.
 
 ## 1.2.1 (2026-12-24)
 

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Sohbetler için Markdown dosyasını, skill ve eklenti ZIP'lerini üretir.
 
+Claude eklenti dizini için `claude-eklentisi/` klasörünü de aynı kaynaktan üretir.
+
 Kullanım: python3 scripts/tek-dosya-olustur.py
 """
 import json
 import re
+import shutil
 import zipfile
 from pathlib import Path
 
@@ -88,6 +91,84 @@ def build(dist):
     })
 
 
+CLAUDE_PLUGIN = ROOT / "claude-eklentisi"
+CLAUDE_ICON = "assets/logo.png"
+CLAUDE_README = """# Turkish Humanizer
+
+Türkçe metinleri yapay zeka izlerinden arındırıp doğal bir insan yazısına dönüştürür. Anlamı, sayıları, terimleri ve özel isimleri korur. Blog yazısı, e-posta, akademik paragraf, ürün açıklaması ve teknik doküman gibi türlerde metnin kendi üslubunu sürdürür.
+
+## Kullanım
+
+Metni yapıştırıp ne istediğinizi yazın:
+
+- "Bu metni insanlaştır: ..."
+- "Doğallaştır, altına kısa bir değişiklik özeti ekle: ..."
+- "Bunu yeniden yazma, nerelerinde iz var göster: ..."
+
+Kurulumdan sonra ek bir ayar gerekmez. Sonucu yayımlamadan önce sayıları ve isimleri kontrol edin.
+
+## Veri ve gizlilik
+
+Eklenti yalnızca Markdown talimatlarından ve örneklerden oluşur. Kod çalıştırmaz, dış bir sunucuya bağlanmaz ve veri toplamaz.
+
+## Sınırlar
+
+Bu bir üslup aracıdır. Metni kimin yazdığını söylemez. Yapay zeka tespit araçlarını atlatmak için tasarlanmadı.
+
+## English
+
+Turkish Humanizer is a skill that edits Turkish text so it reads naturally. It removes common AI-writing patterns while preserving meaning, numbers, terminology and proper nouns. Paste a Turkish text and ask "insanlaştır" or "humanize this". Ask for an audit to get a list of findings without a rewrite. The plugin contains only Markdown instructions: it runs no code, contacts no server and collects no data.
+
+## Kaynak ve lisans
+
+Kaynak kod, komut satırı tarayıcısı ve katkı rehberi [GitHub deposunda](https://github.com/DevVettel/turkish-humanizer). Lisans: MIT.
+"""
+
+
+def without_scanner(text):
+    # Dizin betik kabul etmiyor. Tarayıcıyı anlatan satırları çıkar.
+    edits = (
+        (r"`references/`, `examples/` ve `scripts/` yollarını", "`references/` ve `examples/` yollarını"),
+        (r"(?m)^Uzun metinlerde Python 3 .*`scripts/tara\.py`.*\n\n", ""),
+        (r"(?m)^- Tarayıcı varsa `python3 scripts/tara\.py .*\n", ""),
+    )
+    for pattern, replacement in edits:
+        text, count = re.subn(pattern, replacement, text)
+        if count != 1:
+            raise ValueError(f"SKILL.md'de tek bir eşleşme bekleniyordu, {count} bulundu: {pattern}")
+    if re.search(r"tara\.py|scripts/|python", text, re.I):
+        raise ValueError("SKILL.md'de tarayıcıya giden başka bir atıf kaldı, without_scanner() işlevini güncelleyin.")
+    return text
+
+
+def claude_plugin_files():
+    source = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+    del source["skills"]  # Skill standart skills/ klasöründe, ayrıca yol gerekmiyor.
+    manifest = {"name": source.pop("name"), "displayName": "Turkish Humanizer", **source, "icon": f"./{CLAUDE_ICON}"}
+    skill = f"skills/{SKILL.name}"
+    resources = sorted((SKILL / "references").glob("*.md")) + sorted((SKILL / "examples").glob("*.md"))
+    return {
+        ".claude-plugin/plugin.json": (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
+        CLAUDE_ICON: (ROOT / CLAUDE_ICON).read_bytes(),
+        "LICENSE": (ROOT / "LICENSE").read_bytes(),
+        "README.md": CLAUDE_README.encode("utf-8"),
+        f"{skill}/SKILL.md": without_scanner((SKILL / "SKILL.md").read_text(encoding="utf-8")).encode("utf-8"),
+        **{f"{skill}/{path.relative_to(SKILL).as_posix()}": path.read_bytes() for path in resources},
+    }
+
+
+def build_claude_plugin(destination):
+    files = claude_plugin_files()
+    # Kaynaktan silinen dosyalar eklentide kalmasın.
+    shutil.rmtree(destination, ignore_errors=True)
+    for path, data in files.items():
+        target = destination / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+
 if __name__ == "__main__":
     build(DIST)
+    build_claude_plugin(CLAUDE_PLUGIN)
     print("dist/ altında tek dosya sürümü, skill paketi ve OpenAI eklentisi hazır.")
+    print("claude-eklentisi/ altında Claude dizini için eklenti hazır.")

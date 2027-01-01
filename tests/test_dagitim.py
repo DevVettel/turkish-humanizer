@@ -86,3 +86,27 @@ class Dagitim(unittest.TestCase):
             fark = json.loads(sonuc.stdout)["karsilastirma"]
             self.assertEqual(fark["eksik_sayilar"], ["27"])
             self.assertEqual(fark["yeni_sayilar"], ["25"])
+
+    def test_claude_eklentisi_guncel(self):
+        uretici = runpy.run_path(str(KOK / "scripts/tek-dosya-olustur.py"))
+        beklenen = uretici["claude_plugin_files"]()
+        klasor = KOK / "claude-eklentisi"
+        mevcut = {d.relative_to(klasor).as_posix(): d.read_bytes()
+                  for d in klasor.rglob("*") if d.is_file() and d.name != ".DS_Store"}
+        self.assertTrue(mevcut == beklenen,
+                        "Eklentiyi python3 scripts/tek-dosya-olustur.py ile güncelleyin.")
+
+    def test_claude_eklentisi_betik_tasimaz(self):
+        # Claude dizini betik içeren eklentileri kabul etmiyor.
+        klasor = KOK / "claude-eklentisi"
+        uzantilar = {d.suffix for d in klasor.rglob("*") if d.is_file() and d.name != ".DS_Store"}
+        self.assertEqual(uzantilar, {"", ".json", ".md", ".png"})
+        skill = (klasor / "skills/turkish-humanizer/SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("tara.py", skill)
+        for yol in re.findall(r"`((?:references|examples)/[\w.-]+\.md)", skill):
+            self.assertTrue((klasor / "skills/turkish-humanizer" / yol).is_file(), yol)
+
+    def test_tarayici_atfi_degisirse_uretim_durur(self):
+        uretici = runpy.run_path(str(KOK / "scripts/tek-dosya-olustur.py"))
+        with self.assertRaises(ValueError):
+            uretici["without_scanner"]("Tarayıcı satırları olmayan bir metin.")

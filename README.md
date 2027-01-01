@@ -278,6 +278,7 @@ turkish-humanizer/          ← skill'in kendisi (kurulan klasör)
 └── evals/                  ← 11 test vakası
 .agents/skills/             ← Codex için kaynak klasörüne bağlantı
 .claude-plugin/             ← Claude Code eklentisi ve marketplace
+claude-eklentisi/           ← Claude eklenti dizini için tarayıcısız sürüm (üretilir)
 .cursor-plugin/             ← Cursor eklentisi
 package.json                ← pi paketi
 kaynaklar/                  ← ayrıntılı kaynak belgeler ve kaynakça
@@ -286,7 +287,7 @@ scripts/                    ← dist/ üreticisi ve paket doğrulayıcı
 tests/                      ← tarayıcı, katalog ve dağıtım testleri
 ```
 
-Skill dosyalarını değiştirdiyseniz `python3 scripts/tek-dosya-olustur.py` ile `dist/` klasörünü yeniden üretin. Testler `python3 -m unittest discover -s tests`, paket tutarlılığı `python3 scripts/paket-dogrula.py` ile denetlenir. Sürüm notları [CHANGELOG.md](CHANGELOG.md) dosyasında, kodlama ajanları için kurallar [AGENTS.md](AGENTS.md) dosyasında.
+Skill dosyalarını değiştirdiyseniz `python3 scripts/tek-dosya-olustur.py` ile `dist/` ve `claude-eklentisi/` klasörlerini yeniden üretin. Testler `python3 -m unittest discover -s tests`, paket tutarlılığı `python3 scripts/paket-dogrula.py` ile denetlenir. Sürüm notları [CHANGELOG.md](CHANGELOG.md) dosyasında, kodlama ajanları için kurallar [AGENTS.md](AGENTS.md) dosyasında.
 
 ## Katkı
 
