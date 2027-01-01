@@ -106,6 +106,16 @@ class Dagitim(unittest.TestCase):
         for yol in re.findall(r"`((?:references|examples)/[\w.-]+\.md)", skill):
             self.assertTrue((klasor / "skills/turkish-humanizer" / yol).is_file(), yol)
 
+    def test_claude_eklentisi_komut_icermez(self):
+        # Dizin komut, paket yöneticisi ve ayar dosyası adı geçen metinleri reddediyor.
+        yasak = re.compile(
+            r"\b(?:npm|npx|pnpm|yarn|pip|pipx|uvx|brew|apt|docker|curl|wget|sudo|bash|python3?)\b"
+            r"|\bgit clone\b|\$\{?[A-Za-z_]\w*|\.env\b|\.mcp\.json|\b(?:CLAUDE|AGENTS)\.md")
+        klasor = KOK / "claude-eklentisi"
+        for dosya in sorted([*klasor.rglob("*.md"), *klasor.rglob("*.json")]):
+            with self.subTest(dosya=dosya.relative_to(klasor).as_posix()):
+                self.assertEqual(yasak.findall(dosya.read_text(encoding="utf-8")), [])
+
     def test_tarayici_atfi_degisirse_uretim_durur(self):
         uretici = runpy.run_path(str(KOK / "scripts/tek-dosya-olustur.py"))
         with self.assertRaises(ValueError):
