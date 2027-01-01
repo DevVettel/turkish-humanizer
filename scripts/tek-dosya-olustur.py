@@ -92,7 +92,8 @@ def build(dist):
 
 
 CLAUDE_PLUGIN = ROOT / "claude-eklentisi"
-CLAUDE_ICON = "assets/logo.png"
+CLAUDE_ICON = ".claude-plugin/icon.png"
+CLAUDE_PRIVACY = "https://github.com/DevVettel/turkish-humanizer/blob/main/claude-eklentisi/README.md#veri-ve-gizlilik"
 CLAUDE_README = """# Turkish Humanizer
 
 Türkçe metinleri yapay zeka izlerinden arındırıp doğal bir insan yazısına dönüştürür. Anlamı, sayıları, terimleri ve özel isimleri korur. Blog yazısı, e-posta, akademik paragraf, ürün açıklaması ve teknik doküman gibi türlerde metnin kendi üslubunu sürdürür.
@@ -144,12 +145,18 @@ def without_scanner(text):
 def claude_plugin_files():
     source = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     del source["skills"]  # Skill standart skills/ klasöründe, ayrıca yol gerekmiyor.
-    manifest = {"name": source.pop("name"), "displayName": "Turkish Humanizer", **source, "icon": f"./{CLAUDE_ICON}"}
+    manifest = {
+        "name": source.pop("name"),
+        "displayName": "Turkish Humanizer",
+        **source,
+        "privacyPolicyUrl": CLAUDE_PRIVACY,
+        "icon": f"./{CLAUDE_ICON}",
+    }
     skill = f"skills/{SKILL.name}"
     resources = sorted((SKILL / "references").glob("*.md")) + sorted((SKILL / "examples").glob("*.md"))
     return {
         ".claude-plugin/plugin.json": (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
-        CLAUDE_ICON: (ROOT / CLAUDE_ICON).read_bytes(),
+        CLAUDE_ICON: (ROOT / "assets/logo.png").read_bytes(),
         "LICENSE": (ROOT / "LICENSE").read_bytes(),
         "README.md": CLAUDE_README.encode("utf-8"),
         f"{skill}/SKILL.md": without_scanner((SKILL / "SKILL.md").read_text(encoding="utf-8")).encode("utf-8"),

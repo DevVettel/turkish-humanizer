@@ -18,5 +18,6 @@
     "humanize",
     "tdk"
   ],
-  "icon": "./assets/logo.png"
+  "privacyPolicyUrl": "https://github.com/DevVettel/turkish-humanizer/blob/main/claude-eklentisi/README.md#veri-ve-gizlilik",
+  "icon": "./.claude-plugin/icon.png"
 }
